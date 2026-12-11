@@ -1,0 +1,188 @@
+{
+  "title": "그랑드자트 섬의 일요일 오후",
+  "artist": "조르주 쇠라",
+  "year": "1884",
+  "effect": "none",
+  "caption": "VLM 제목 추정: Sunday Afternoon on the Island of La Grande Jatte",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.895,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 0.8,
+      "required": "4/5",
+      "invented": 0.0,
+      "invented_n": "0/6",
+      "missed": [
+        "나팔 연주 소리"
+      ],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 100,
+  "arcore": {
+    "score": 100,
+    "picked": "q95.jpg",
+    "candidates": {
+      "q95.jpg": 100,
+      "q100.jpg": 100
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      680
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.259
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.512
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.621
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "people_talking",
+      "label": "웅성거림",
+      "type": "people",
+      "u": 0.48,
+      "v": 0.45,
+      "depth": 0.623,
+      "file": "people_talking",
+      "volume": 0.8,
+      "description": "그랑드자트 섬의 일요일 오후에 공원 벤치에 앉아 있는 사람들 사이에서 들려오는 낮은 목소리.",
+      "prompt": "low murmuring voices of people sitting on park benches and standing in a group, field recording",
+      "source_type": "point",
+      "object_en": "people standing and sitting in the park",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "people_footsteps",
+      "label": "발소리",
+      "type": "people",
+      "u": 0.35,
+      "v": 0.35,
+      "depth": 0.9,
+      "file": "people_footsteps",
+      "volume": 0.8,
+      "description": "초록색 잔디밭을 걷는 사람들의 발걸음 소리와 옷자락 스치는 소리.",
+      "prompt": "soft footsteps of people walking on green grass, field recording",
+      "source_type": "point",
+      "object_en": "people walking on the grass",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "dog_barking",
+      "label": "강아지 짖음",
+      "type": "animal",
+      "u": 0.43,
+      "v": 0.75,
+      "depth": 0.106,
+      "file": "dog_barking",
+      "volume": 0.8,
+      "description": "초록색 잔디밭에서 땅을 냄새 맡는 검은 강아지의 짖는 소리.",
+      "prompt": "small black dog sniffing the ground and barking softly, field recording",
+      "source_type": "point",
+      "object_en": "black dog sniffing the ground",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "dog_running",
+      "label": "강아지 달리기",
+      "type": "animal",
+      "u": 0.68,
+      "v": 0.85,
+      "depth": 0.1,
+      "file": "dog_running",
+      "volume": 0.8,
+      "description": "작은 갈색 강아지가 잔디밭을 뛰어다니며 발소리를 내는 소리.",
+      "prompt": "small brown dog running on grass, field recording",
+      "source_type": "point",
+      "object_en": "small brown dog running",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.3,
+      "quiet": false
+    },
+    {
+      "id": "water_ripples",
+      "label": "물결 소리",
+      "type": "nature",
+      "u": 0.1,
+      "v": 0.3,
+      "depth": 0.632,
+      "file": "water_ripples",
+      "volume": 0.8,
+      "description": "강변에 있는 강물에서 들려오는 잔잔한 물결 소리.",
+      "prompt": "gentle rippling sound of river water, field recording",
+      "source_type": "point",
+      "object_en": "river water",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "sailboat",
+      "label": "돛단배",
+      "type": "vehicle",
+      "u": 0.08,
+      "v": 0.2,
+      "depth": 1.0,
+      "file": "sailboat",
+      "volume": 0.8,
+      "description": "강 위에서 바람을 타고 움직이는 요트에서 들려오는 바람과 물소리.",
+      "prompt": "sailboat moving on the river with wind and water sounds, field recording",
+      "source_type": "ambient",
+      "object_en": "sailboat on the river",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 사람들의 목소리 → 웅성거림",
+    "이름 걸음걸이 → 발소리",
+    "이름 배 소리 → 돛단배"
+  ]
+}

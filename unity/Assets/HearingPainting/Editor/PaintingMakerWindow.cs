@@ -16,8 +16,9 @@ public class PaintingMakerWindow : EditorWindow
     [Serializable]
     class Job
     {
-        public string kind = "build";      // build | regen
+        public string kind = "build";      // build | regen | effect
         public string imagePath, title, artist, year, key, sourceId, sourceLabel;
+        public int effect;                 // 날씨 효과 (Effects 순서): 자동 / 비 / 눈 / 없음 (결정 G36)
         public string status = "대기";      // 대기 | 진행 중 | 완료 | 실패
         public string message = "";
     }
@@ -37,6 +38,9 @@ public class PaintingMakerWindow : EditorWindow
     // 11/26 청취 결과 Stable Audio 3 medium이 기본 (결정사항 6-2)
     static readonly string[] AudioModels = { "sa3m", "sa3s", "sao1" };
     static readonly string[] AudioNames = { "Stable Audio 3 medium (기본)", "Stable Audio 3 small-sfx (빠름)", "Stable Audio Open 1.0 (이전)" };
+    // 그림 위 날씨 효과 (G36). 자동 = 비 소리원이 있으면 비, 눈 덮인 장면이면 눈
+    static readonly string[] Effects = { "auto", "rain", "snow", "none" };
+    static readonly string[] EffectNames = { "자동", "비", "눈", "없음" };
 
     static string LocalAiDir
     {
@@ -111,6 +115,7 @@ public class PaintingMakerWindow : EditorWindow
                             j.title = EditorGUILayout.TextField("제목", j.title);
                             j.artist = EditorGUILayout.TextField("작가", j.artist);
                             j.year = EditorGUILayout.TextField("연도", j.year);
+                            j.effect = EditorGUILayout.Popup("날씨 효과", j.effect, EffectNames);
                         }
                         if (j.status == "대기")
                             EditorGUILayout.LabelField("제목과 화가를 정확히 적으면 소리 설계가 더 정확해집니다", EditorStyles.miniLabel);
@@ -125,7 +130,10 @@ public class PaintingMakerWindow : EditorWindow
                         remove = j;
                 }
                 if (j.status == "완료")
+                {
+                    DrawEffect(j, running);
                     DrawRegen(j.key, running);
+                }
             }
         }
         if (remove != null) jobs.Remove(remove);
@@ -162,6 +170,25 @@ public class PaintingMakerWindow : EditorWindow
         EditorGUILayout.EndScrollView();
 
         EditorGUILayout.EndScrollView();
+    }
+
+    // 만든 그림의 날씨 효과만 바꾸기 (소리는 그대로, 몇 초)
+    void DrawEffect(Job j, bool running)
+    {
+        string scenePath = Path.Combine(LocalAiDir, "out_" + j.key, "scene.json");
+        if (!File.Exists(scenePath)) return;
+        PaintingScene scene = JsonUtility.FromJson<PaintingScene>(File.ReadAllText(scenePath));
+        int now = Mathf.Max(1, Array.IndexOf(Effects, string.IsNullOrEmpty(scene?.effect) ? "none" : scene.effect));
+        using (new EditorGUILayout.HorizontalScope())
+        using (new EditorGUI.DisabledScope(running))
+        {
+            int pick = EditorGUILayout.Popup("날씨 효과", now, EffectNames);
+            if (pick != now && pick > 0)
+            {
+                jobs.Add(new Job { kind = "effect", key = j.key, effect = pick, title = scene.title, sourceLabel = " · 날씨 " + EffectNames[pick] });
+                StartNext();
+            }
+        }
     }
 
     void DrawRegen(string key, bool running)
@@ -238,7 +265,9 @@ public class PaintingMakerWindow : EditorWindow
         string q(string s) => "\"" + (s ?? "").Replace("\"", "'") + "\"";
         string args = current.kind == "regen"
             ? $"-X utf8 pipeline.py --key {current.key} --regen {current.sourceId} --to-unity"
-            : $"-X utf8 pipeline.py {q(current.imagePath)} --key {current.key} --title {q(current.title)} --artist {q(current.artist)} --year {q(current.year)} --audio {AudioModels[AudioIndex]} --to-unity";
+            : current.kind == "effect"
+            ? $"-X utf8 pipeline.py --key {current.key} --effect {Effects[current.effect]} --to-unity"
+            : $"-X utf8 pipeline.py {q(current.imagePath)} --key {current.key} --title {q(current.title)} --artist {q(current.artist)} --year {q(current.year)} --audio {AudioModels[AudioIndex]} --effect {Effects[current.effect]} --to-unity";
         var psi = new ProcessStartInfo(PythonPath, args)
         {
             WorkingDirectory = LocalAiDir,
@@ -339,7 +368,7 @@ public class PaintingMakerWindow : EditorWindow
             else
             {
                 current.status = "완료";
-                AddLog("✔ 다시 만듦: " + current.sourceLabel.Trim(' ', '·'));
+                AddLog((current.kind == "effect" ? "✔ 바꿈: " : "✔ 다시 만듦: ") + current.sourceLabel.Trim(' ', '·'));
             }
         }
         else
@@ -348,7 +377,7 @@ public class PaintingMakerWindow : EditorWindow
             if (string.IsNullOrEmpty(current.message)) current.message = "종료 코드 " + code;
             AddLog("✖ 실패: " + current.key + " " + current.message);
         }
-        jobs.RemoveAll(j => j.kind == "regen" && j.status != "대기" && j.status != "진행 중");
+        jobs.RemoveAll(j => j.kind != "build" && j.status != "대기" && j.status != "진행 중");
         current = null;
         StartNext();      // 줄 선 다음 그림
     }

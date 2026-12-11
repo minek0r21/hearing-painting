@@ -1,0 +1,109 @@
+{
+  "title": "비너스의 탄생",
+  "artist": "산드로 보티첼리",
+  "year": "1485",
+  "effect": "none",
+  "caption": "VLM 제목 추정: 비너스의 탄생",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.75,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "2/2",
+      "invented": 0.0,
+      "invented_n": "0/2",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 95,
+  "arcore": {
+    "score": 95,
+    "picked": "q100.jpg",
+    "candidates": {
+      "q95.jpg": 90,
+      "q100.jpg": 95
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      640
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.271
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.523
+      },
+      {
+        "index": 2,
+        "area": 0.251,
+        "visible": 0.754
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "zephyr_and_eros",
+      "label": "바람",
+      "type": "nature",
+      "u": 0.2,
+      "v": 0.2,
+      "depth": 1.0,
+      "file": "zephyr_and_eros",
+      "volume": 0.8,
+      "description": "비너스의 머리카락을 불어주는 날개 달린 남자와 여자가 바람을 일으키고 있다.",
+      "prompt": "soft wind blowing sound, gentle breeze rustling, field recording",
+      "source_type": "ambient",
+      "object_en": "two winged figures blowing wind",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.6,
+      "quiet": false
+    },
+    {
+      "id": "sea_waves",
+      "label": "물결",
+      "type": "nature",
+      "u": 0.3,
+      "v": 0.6,
+      "depth": 0.5,
+      "file": "sea_waves",
+      "volume": 0.8,
+      "description": "바다 물결이 부드럽게 파도 치며 소리치고 있다.",
+      "prompt": "gentle ocean waves lapping against shore, rhythmic water sound, field recording",
+      "source_type": "point",
+      "object_en": "ocean water",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    }
+  ]
+}

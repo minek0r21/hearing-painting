@@ -1,0 +1,148 @@
+{
+  "title": "작은 거리",
+  "artist": "요하네스 페르메이르",
+  "year": "1658",
+  "effect": "none",
+  "caption": "VLM 제목 추정: 작은 거리",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.926,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "2/2",
+      "invented": 0.0,
+      "invented_n": "0/3",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 95,
+  "arcore": {
+    "score": 95,
+    "picked": "q100.jpg",
+    "candidates": {
+      "q95.jpg": 85,
+      "q100.jpg": 95
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      824,
+      1024
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.259
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.475
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.642
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "children_playing",
+      "label": "아이들 노는 소리",
+      "type": "people",
+      "u": 0.61,
+      "v": 0.87,
+      "depth": 0.1,
+      "file": "children_playing",
+      "volume": 0.8,
+      "description": "길가에서 노는 두 아이",
+      "prompt": "two small children quietly chattering and playing on a brick pavement, field recording",
+      "source_type": "point",
+      "object_en": "two children playing on the pavement",
+      "by": "manual",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "woman_singing",
+      "label": "노래하는 여인",
+      "type": "people",
+      "u": 0.8,
+      "v": 0.78,
+      "depth": 0.364,
+      "file": "woman_singing",
+      "volume": 0.8,
+      "description": "집 문 앞에 앉아 있는 여인이 노래를 부르고 있는 소리.",
+      "prompt": "a woman singing while sitting in a doorway, field recording",
+      "source_type": "point",
+      "object_en": "woman",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "woman_washing",
+      "label": "빨래하는 소리",
+      "type": "people",
+      "u": 0.42,
+      "v": 0.78,
+      "depth": 0.8603200802516986,
+      "file": "woman_washing",
+      "volume": 0.8,
+      "description": "골목에서 통에 물을 받아 씻는 여인",
+      "prompt": "water splashing and cloth scrubbing in a wooden barrel in a narrow alley, field recording",
+      "source_type": "point",
+      "object_en": "woman washing at a barrel in the alleyway",
+      "by": "manual",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 여인 노래 → 노래하는 여인",
+    "교체 개 짖음(dog_barking) → 아이들 노는 소리(children_playing)",
+    "교체 여인 청소(woman_sweeping) → 빨래하는 소리(woman_washing)"
+  ],
+  "quality_before_fix": {
+    "gemini": {
+      "required_found": 0.0,
+      "required": "0/2",
+      "invented": 0.333,
+      "invented_n": "1/3",
+      "missed": [
+        "물 튀기며 씻는 소리",
+        "아이들 노는 소리"
+      ],
+      "invented_items": [
+        "개 짖음 (not_visible)"
+      ],
+      "judge": "gemini-4-neon"
+    }
+  }
+}

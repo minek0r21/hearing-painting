@@ -1,0 +1,151 @@
+{
+  "title": "야경",
+  "artist": "렘브란트",
+  "year": "1642",
+  "effect": "none",
+  "caption": "VLM 제목 추정: Night Watch",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.961,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 0.667,
+      "required": "2/3",
+      "invented": 0.0,
+      "invented_n": "0/4",
+      "missed": [
+        "대장이 명령하는 목소리"
+      ],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 100,
+  "arcore": {
+    "score": 100,
+    "picked": "original.jpg",
+    "candidates": {
+      "original.jpg": 100,
+      "q95.jpg": 100,
+      "q100.jpg": 100
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      832
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.269
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.514
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.708
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "drum_beating",
+      "label": "북소리",
+      "type": "music",
+      "u": 0.95,
+      "v": 0.75,
+      "depth": 0.1,
+      "file": "drum_beating",
+      "volume": 0.8,
+      "description": "오른쪽 아래에서 북을 치는 소리가 들립니다.",
+      "prompt": "loud rhythmic drumming sound, field recording",
+      "source_type": "point",
+      "object_en": "drum",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "marching_footsteps",
+      "label": "군인 발걸음",
+      "type": "people",
+      "u": 0.45,
+      "v": 0.85,
+      "depth": 0.139,
+      "file": "marching_footsteps",
+      "volume": 0.8,
+      "description": "중앙에 서 있는 군인들이 행진하며 발을 내딛는 소리가 들립니다.",
+      "prompt": "heavy rhythmic marching footsteps on stone floor, field recording",
+      "source_type": "point",
+      "object_en": "marching soldiers",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.4,
+      "quiet": false
+    },
+    {
+      "id": "crowd_murmur",
+      "label": "군중 웅성거림",
+      "type": "people",
+      "u": 0.3,
+      "v": 0.5,
+      "depth": 0.9,
+      "file": "crowd_murmur",
+      "volume": 0.8,
+      "description": "군중들이 모여서 떠드는 소란스러운 목소리가 들립니다.",
+      "prompt": "loud chaotic murmuring of a large crowd, field recording",
+      "source_type": "point",
+      "object_en": "crowd of people",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "sword_clink",
+      "label": "칼 소리",
+      "type": "people",
+      "u": 0.65,
+      "v": 0.7,
+      "depth": 0.156,
+      "file": "sword_clink",
+      "volume": 0.8,
+      "description": "군인들이 칼을 휘두르며 금속이 부딪히는 소리가 들립니다.",
+      "prompt": "sharp metallic clinking of swords being drawn and moved, field recording",
+      "source_type": "point",
+      "object_en": "sword",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 군중 소란 → 군중 웅성거림"
+  ]
+}

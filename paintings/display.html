@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>들리는 그림: 그림 띄우기</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #ccc; font-family: "Malgun Gothic", sans-serif; overflow: hidden; }
+  #stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4vw; }
+  #stage img { max-height: 100vh; object-fit: contain; }
+  #stage.one img { max-width: 100vw; }
+  #stage.two img { max-width: 46vw; }
+  #info { position: absolute; left: 16px; bottom: 12px; font-size: 18px; background: rgba(0,0,0,.6); padding: 6px 10px; border-radius: 6px; }
+  #help { position: absolute; right: 16px; bottom: 12px; font-size: 14px; color: #888; }
+  .hide { display: none; }
+</style></head>
+<body>
+<div id="stage" class="one"></div>
+<div id="info"></div>
+<div id="help">← → 넘기기 · 번호+Enter · T 두 장 · B 직전 그림과 바꾸기 · I 이름 · F 전체 화면</div>
+<script>
+const ITEMS = [{"key": "rainy_day", "title": "파리의 거리, 비 오는 날", "artist": "귀스타브 카유보트", "year": "1877", "effect": "rain", "n": 4}, {"key": "hunters", "title": "눈 속의 사냥꾼", "artist": "피터르 브뤼헐", "year": "1565", "effect": "snow", "n": 6}, {"key": "p002", "title": "단오풍정", "artist": "신윤복", "year": "", "effect": "none", "n": 5}, {"key": "p003", "title": "몽마르트르 대로", "artist": "베로", "year": "", "effect": "none", "n": 3}, {"key": "p004", "title": "물랭 드 라 갈레트의 무도회", "artist": "르누아르", "year": "1876", "effect": "none", "n": 3}, {"key": "p006", "title": "그랑드자트 섬의 일요일 오후", "artist": "조르주 쇠라", "year": "1884", "effect": "none", "n": 6}, {"key": "p007", "title": "뱃놀이 일행의 점심", "artist": "르누아르", "year": "1881", "effect": "none", "n": 4}, {"key": "p008", "title": "야경", "artist": "렘브란트", "year": "1642", "effect": "none", "n": 4}, {"key": "p009", "title": "민중을 이끄는 자유의 여신", "artist": "외젠 들라크루아", "year": "1830", "effect": "none", "n": 4}, {"key": "p010", "title": "아이들의 놀이", "artist": "피터르 브뤼헐", "year": "1560", "effect": "none", "n": 5}, {"key": "p011", "title": "바벨탑", "artist": "피터르 브뤼헐", "year": "1563", "effect": "none", "n": 4}, {"key": "p012", "title": "메두사호의 뗏목", "artist": "테오도르 제리코", "year": "1819", "effect": "none", "n": 5}, {"key": "p013", "title": "알프스를 넘는 나폴레옹", "artist": "자크루이 다비드", "year": "1801", "effect": "none", "n": 3}, {"key": "p014", "title": "발레 수업", "artist": "에드가 드가", "year": "1874", "effect": "none", "n": 3}, {"key": "p015", "title": "비너스의 탄생", "artist": "산드로 보티첼리", "year": "1485", "effect": "none", "n": 2}, {"key": "p016", "title": "1808년 5월 3일", "artist": "프란시스코 고야", "year": "1814", "effect": "none", "n": 3}, {"key": "p017", "title": "수련 연못 위의 다리", "artist": "클로드 모네", "year": "1899", "effect": "none", "n": 2}, {"key": "p018", "title": "작은 거리", "artist": "요하네스 페르메이르", "year": "1658", "effect": "none", "n": 3}, {"key": "p019", "title": "농민의 결혼식", "artist": "피터르 브뤼헐", "year": "1567", "effect": "none", "n": 4}, {"key": "p020", "title": "튈르리 공원의 음악회", "artist": "에두아르 마네", "year": "1862", "effect": "none", "n": 3}, {"key": "p021", "title": "인왕제색도", "artist": "정선", "year": "1751", "effect": "none", "n": 2}, {"key": "p022", "title": "우유 따르는 여인", "artist": "요하네스 페르메이르", "year": "1658", "effect": "none", "n": 1}, {"key": "p023", "title": "별이 빛나는 밤", "artist": "빈센트 반 고흐", "year": "1889", "effect": "none", "n": 2}];
+// 작업 폴더(03_제작/paintings)와 저장소(paintings) 둘 다에서 열리도록 그림 위치를 차례로 시도
+const BASES = ['../../AR_Midterm/Assets/HearingPainting/ReferenceImages/', '../unity/Assets/HearingPainting/ReferenceImages/'];
+let i = 0, prev = 0, two = false, typed = '';
+const stage = document.getElementById('stage'), info = document.getElementById('info'), help = document.getElementById('help');
+function img(k) {
+  const im = new Image(); let b = 0;
+  im.onerror = () => { if (++b < BASES.length) im.src = BASES[b] + k + '.jpg'; };
+  im.src = BASES[0] + k + '.jpg'; return im;
+}
+function label(n) { const t = ITEMS[n]; return `${n + 1}. ${t.title} (${t.artist}${t.year ? ', ' + t.year : ''}) · 소리원 ${t.n}${t.effect !== 'none' ? ' · ' + t.effect : ''}`; }
+function show() {
+  stage.innerHTML = ''; stage.className = two ? 'two' : 'one';
+  stage.appendChild(img(ITEMS[i].key));
+  if (two) stage.appendChild(img(ITEMS[(i + 1) % ITEMS.length].key));
+  info.textContent = two ? label(i) + '   |   ' + label((i + 1) % ITEMS.length) : label(i);
+}
+function go(n) { n = (n + ITEMS.length) % ITEMS.length; if (n !== i) { prev = i; i = n; } show(); }
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') go(i + 1);
+  else if (e.key === 'ArrowLeft') go(i - 1);
+  else if (/^[0-9]$/.test(e.key)) typed += e.key;
+  else if (e.key === 't' || e.key === 'T') { two = !two; show(); }
+  else if (e.key === 'Enter' && typed) { go(+typed - 1); typed = ''; }
+  else if (e.key === 'b' || e.key === 'B') go(prev);
+  else if (e.key === 'i' || e.key === 'I') { info.classList.toggle('hide'); help.classList.toggle('hide'); }
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  else if (e.key === 'Escape') typed = '';
+});
+show();
+// 글자가 그림 위에 남으면 인식에 방해될 수 있어 4초 뒤 숨김 (I로 다시 보기)
+setTimeout(() => { info.classList.add('hide'); help.classList.add('hide'); }, 4000);
+</script>
+</body></html>

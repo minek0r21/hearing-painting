@@ -1,0 +1,149 @@
+{
+  "title": "뱃놀이 일행의 점심",
+  "artist": "르누아르",
+  "year": "1881",
+  "effect": "none",
+  "caption": "VLM 제목 추정: 뱃놀이 일행의 점심",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.958,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "2/2",
+      "invented": 0.0,
+      "invented_n": "0/4",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 100,
+  "arcore": {
+    "score": 100,
+    "picked": "q95.jpg",
+    "candidates": {
+      "q95.jpg": 100,
+      "q100.jpg": 100
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      760
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.263
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.512
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.682
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "people_talking",
+      "label": "대화",
+      "type": "people",
+      "u": 0.12,
+      "v": 0.25,
+      "depth": 0.878,
+      "file": "people_talking",
+      "volume": 0.8,
+      "description": "흰색 반팔 셔츠를 입은 남성이 옆에 있는 여성과 이야기를 나누고 있다.",
+      "prompt": "two people talking and laughing at a table, casual conversation, field recording",
+      "source_type": "point",
+      "object_en": "man in white tank top on the left",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "people_drinking",
+      "label": "잔 기울이는 소리",
+      "type": "people",
+      "u": 0.68,
+      "v": 0.55,
+      "depth": 0.9,
+      "file": "people_drinking",
+      "volume": 0.8,
+      "description": "파란색 드레스를 입은 여성이 테이블에 있는 잔에서 마시는 소리가 들린다.",
+      "prompt": "woman drinking from a glass at a picnic table, clinking glass sound, field recording",
+      "source_type": "point",
+      "object_en": "woman in blue dress drinking from a glass",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "people_laughing",
+      "label": "웃음",
+      "type": "people",
+      "u": 0.82,
+      "v": 0.65,
+      "depth": 0.1,
+      "file": "people_laughing",
+      "volume": 0.8,
+      "description": "흰색 반팔 셔츠를 입은 남성이 웃으며 옆에 있는 여성과 대화하고 있다.",
+      "prompt": "man laughing and talking at a table, cheerful atmosphere, field recording",
+      "source_type": "point",
+      "object_en": "man in white tank top on the right",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "people_glass_clink",
+      "label": "잔 부딪는 소리",
+      "type": "people",
+      "u": 0.52,
+      "v": 0.75,
+      "depth": 0.731,
+      "file": "people_glass_clink",
+      "volume": 0.8,
+      "description": "테이블 위에 놓인 잔들이 부딪히거나 흔들리는 소리가 들린다.",
+      "prompt": "glassware clinking and rattling on a table, picnic setting, field recording",
+      "source_type": "point",
+      "object_en": "glass on the table",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -27.9,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 음식물 → 잔 기울이는 소리",
+    "이름 잔소리 → 잔 부딪는 소리"
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "title": "민중을 이끄는 자유의 여신",
+  "artist": "외젠 들라크루아",
+  "year": "1830",
+  "effect": "none",
+  "caption": "VLM 제목 추정: 민중을 이끄는 자유의 여신",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.94,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "2/2",
+      "invented": 0.0,
+      "invented_n": "0/4",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 100,
+  "arcore": {
+    "score": 100,
+    "picked": "q100.jpg",
+    "candidates": {
+      "original.jpg": 90,
+      "q95.jpg": 90,
+      "q100.jpg": 100
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      808
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.256
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.492
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.635
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "revolution_crowd_shoutin",
+      "label": "혁명의 외침",
+      "type": "people",
+      "u": 0.25,
+      "v": 0.4,
+      "depth": 0.9,
+      "file": "revolution_crowd_shoutin",
+      "volume": 0.8,
+      "description": "군중이 외치고 싸우는 소리가 난다.",
+      "prompt": "a loud, chaotic crowd of people shouting and marching in a revolutionary scene, field recording",
+      "source_type": "point",
+      "object_en": "group of revolutionaries shouting and marching",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "marching_footsteps",
+      "label": "행진 발소리",
+      "type": "people",
+      "u": 0.3,
+      "v": 0.7,
+      "depth": 0.1,
+      "file": "marching_footsteps",
+      "volume": 0.8,
+      "description": "군중이 돌무지거리를 밟으며 걷는 발소리가 들린다.",
+      "prompt": "heavy footsteps of people marching over rubble and debris, field recording",
+      "source_type": "point",
+      "object_en": "feet of marching people on rubble",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "gunfire_clatter",
+      "label": "총소리",
+      "type": "people",
+      "u": 0.7,
+      "v": 0.3,
+      "depth": 0.695,
+      "file": "gunfire_clatter",
+      "volume": 0.8,
+      "description": "총을 들고 있는 사람들이 발사하는 총소리가 울린다.",
+      "prompt": "sharp gunshot sounds from rifles being raised and fired in a battle scene, field recording",
+      "source_type": "point",
+      "object_en": "guns being raised and fired",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.2,
+      "quiet": false
+    },
+    {
+      "id": "battlefield_chaos",
+      "label": "전장 소음",
+      "type": "nature",
+      "u": 0.9,
+      "v": 0.4,
+      "depth": 1.0,
+      "file": "battlefield_chaos",
+      "volume": 0.8,
+      "description": "연기와 먼지가 가득한 전장의 혼란스러운 소리가 배경에서 퍼진다.",
+      "prompt": "distant battlefield chaos with smoke, debris, and ambient noise of urban destruction, field recording",
+      "source_type": "ambient",
+      "object_en": "smoke and debris in the background",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 걸음소리 → 행진 발소리"
+  ]
+}

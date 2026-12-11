@@ -12,6 +12,9 @@ using UnityEngine.XR.ARSubsystems;
 //   4 프리팹: Painting_Base(없으면 hunters 프리팹을 복사해 만듦)의 변형 → Painting_<key>
 //   5 카탈로그: PaintingCatalog에 추가 (처음 만들 때 기존 그림 프리팹도 함께 넣음)
 // 이미 등록된 그림은 프리팹을 유지하고 재질 텍스처와 비 효과 설정만 다시 맞춘다 (소리 묶음 파일은 경로로 읽으므로 자동 반영).
+// 그림 빼기(Unregister)는 등록의 반대: 라이브러리·카탈로그에서 빼고 프리팹·재질·참조 이미지·소리 묶음을 지운다.
+// 명령줄(배치 모드): Unity.exe -batchmode -projectPath <AR_Midterm> -executeMethod PaintingRegistrar.BatchRegister -quit
+//                  (빼기: -executeMethod PaintingRegistrar.BatchUnregister -hpKeys p005,p006)
 public static class PaintingRegistrar
 {
     const string Root = "Assets/HearingPainting";
@@ -155,7 +158,8 @@ public static class PaintingRegistrar
         EditorUtility.SetDirty(catalog);
         AssetDatabase.SaveAssets();
 
-        message = $"{scene.title} ({scene.sources.Length}개 소리원{(hasRain ? ", 비 효과" : "")})";
+        string effect = !string.IsNullOrEmpty(scene.effect) && scene.effect != "none" ? scene.effect : (hasRain ? "rain" : "");
+        message = $"{scene.title} ({scene.sources.Length}개 소리원{(effect == "rain" ? ", 비 효과" : effect == "snow" ? ", 눈 효과" : "")})";
         return true;
     }
 
@@ -209,6 +213,80 @@ public static class PaintingRegistrar
         AssetDatabase.CreateAsset(catalog, CatalogPath);
         AssetDatabase.SaveAssets();
         return catalog;
+    }
+
+    // ---------- 그림 빼기 ----------
+
+    [MenuItem("Hearing Painting/그림 빼기 (선택한 그림 프리팹)", priority = 22)]
+    static void UnregisterMenu()
+    {
+        var w = Selection.activeGameObject != null ? Selection.activeGameObject.GetComponent<PaintingWorld>() : null;
+        if (w == null)
+        {
+            EditorUtility.DisplayDialog("그림 빼기", "Project 창에서 Prefabs/Painting_<이름> 프리팹을 하나 고른 뒤 다시 누르세요.", "확인");
+            return;
+        }
+        string key = w.imageName;
+        if (key == "rainy_day" || key == "hunters")
+        {
+            EditorUtility.DisplayDialog("그림 빼기", key + "는 Base 프리팹과 등록의 기준이라 뺄 수 없습니다.", "확인");
+            return;
+        }
+        if (!EditorUtility.DisplayDialog("그림 빼기", $"'{key}'를 앱에서 빼고 프리팹·재질·참조 이미지·소리 묶음(Resources/HearingPainting/{key})을 지웁니다.\n파이프라인 결과(out_{key})는 남습니다.", "빼기", "취소"))
+            return;
+        EditorUtility.DisplayDialog("그림 빼기", Unregister(key), "확인");
+    }
+
+    public static string Unregister(string key)
+    {
+        var done = new List<string>();
+        var library = AssetDatabase.LoadAssetAtPath<XRReferenceImageLibrary>(LibraryPath);
+        if (library != null)
+            for (int i = library.count - 1; i >= 0; i--)
+                if (library[i].name == key)
+                {
+                    library.RemoveAt(i);
+                    EditorUtility.SetDirty(library);
+                    done.Add("인식 이미지");
+                }
+        PaintingWorld prefab = FindPrefab(key);
+        var catalog = AssetDatabase.LoadAssetAtPath<PaintingCatalog>(CatalogPath);
+        if (catalog != null && prefab != null && catalog.paintings.Remove(prefab))
+        {
+            catalog.paintings.RemoveAll(p => p == null);
+            EditorUtility.SetDirty(catalog);
+            done.Add("카탈로그");
+        }
+        AssetDatabase.SaveAssets();
+        if (prefab != null && AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(prefab))) done.Add("프리팹");
+        if (AssetDatabase.DeleteAsset($"{Root}/Materials/M_Painting_{key}.mat")) done.Add("재질");
+        if (AssetDatabase.DeleteAsset($"{Root}/ReferenceImages/{key}.jpg")) done.Add("참조 이미지");
+        if (AssetDatabase.DeleteAsset($"{ResRoot}/{key}")) done.Add("소리 묶음");
+        AssetDatabase.SaveAssets();
+        return done.Count == 0 ? $"{key}: 지울 것이 없음" : $"{key}: " + string.Join(", ", done) + " 지움";
+    }
+
+    // ---------- 명령줄 (배치 모드) ----------
+
+    public static void BatchRegister()
+    {
+        List<string> lines = RegisterAll();
+        var catalog = EnsureCatalog();
+        Debug.Log("[HP 등록] " + (lines.Count == 0 ? "새로 등록할 것 없음" : string.Join("\n", lines))
+                  + $"\n[HP 등록] 카탈로그 {catalog.paintings.Count}장: " + string.Join(", ", catalog.paintings.ConvertAll(p => p != null ? p.imageName : "(빈칸)")));
+    }
+
+    public static void BatchUnregister()
+    {
+        string[] args = System.Environment.GetCommandLineArgs();
+        int i = System.Array.IndexOf(args, "-hpKeys");
+        if (i < 0 || i + 1 >= args.Length)
+        {
+            Debug.LogError("[HP 빼기] -hpKeys p005,p006 처럼 뺄 그림을 주세요");
+            return;
+        }
+        foreach (string key in args[i + 1].Split(','))
+            Debug.Log("[HP 빼기] " + Unregister(key.Trim()));
     }
 
     [MenuItem("Hearing Painting/그림 카탈로그 만들기·선택", priority = 21)]

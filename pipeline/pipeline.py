@@ -17,6 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from paths import UNITY, UNITY_RES, FONT, REF_DIR, load_env   # 작업 폴더·저장소 구조 모두 지원
 os.environ['HF_HUB_DISABLE_XET'] = '1'
+# 12/04: torch.compile(dynamo)이 Stable Audio 3의 flex_attention을 매번 컴파일하려다 triton이 없어 실패하고 CPU에서 시간을 씀
+# → 소리 하나 506초. 끄면 22초 (scratchpad 측정, peak VRAM 8.7GB로 같음). torch를 불러오기 전에 정해야 함
+os.environ.setdefault('TORCHDYNAMO_DISABLE', '1')
 load_env()   # .env(HF_TOKEN, GEMINI_API_KEY)는 없어도 됨
 
 VLM_KEY = 'qwen35_9b_nf4'
@@ -37,9 +40,9 @@ def log(t0, msg):
 
 
 # ---------- 1. 소리 설계 (VLM) ----------
-HAN = re.compile('[㐀-䶿一-鿿豈-﫿぀-ヿ]')   # 한자·가나 (11/25: 9B가 의성어에서 중국어로 샘)
+HAN = re.compile('[㐀-䶿一-鿿豈-﫿぀-ヿЀ-ӿ]')   # 한자·가나 (11/25: 9B가 의성어에서 중국어로 샘), 키릴 (12/04: 메두사호 이름이 러시아어로 나옴)
 RETRY_JSON = '\n\nYour previous answer was not valid JSON. Return ONLY one valid JSON object in the format above.'
-RETRY_KOREAN = ('\n\nIMPORTANT: write label_ko and description_ko in Korean Hangul only. Never use Chinese characters or Japanese kana, '
+RETRY_KOREAN = ('\n\nIMPORTANT: write label_ko and description_ko in Korean Hangul only. Never use Chinese characters, Japanese kana or other alphabets such as Cyrillic, '
                 'even for sound words (use Korean onomatopoeia such as 바스락, 휘잉, 쏴아, 덜컹).')
 
 
@@ -205,6 +208,17 @@ def name_rain(sources):
         if s['source_type'] == 'ambient' and any(w in text for w in ('rain', 'drizzle', 'shower', '비')):
             s['id'] = 'rain'
             return
+
+
+def pick_effect(sources, want='auto'):
+    # 그림 위 날씨 효과 (결정 G36: rain / snow / none). auto = 비 소리원이 있으면 rain,
+    # 소리 프롬프트 2개 이상이 눈을 말하면 snow (눈 덮인 겨울 장면), 아니면 none
+    if want != 'auto':
+        return want
+    if any(s['id'] == 'rain' for s in sources):
+        return 'rain'
+    snowy = sum(1 for s in sources if re.search(r'\bsnow', (s['prompt'] + ' ' + s['object_en']).lower()))
+    return 'snow' if snowy >= 2 else 'none'
 
 
 def make_generator(which):
@@ -415,6 +429,22 @@ def regen(args):
     print(f"@@DONE {os.path.join(jobs[-1][1], 'report.html')}", flush=True)
 
 
+def set_effect(args):
+    # 이미 만든 그림의 날씨 효과만 바꾸기: python pipeline.py --key hunters --effect snow --to-unity
+    out = os.path.join(HERE, 'out_' + args.key)
+    path = os.path.join(out, 'scene.json')
+    if not os.path.exists(path):
+        raise RuntimeError(f'{path} 없음')
+    scene = json.load(open(path, encoding='utf-8'))
+    scene['effect'] = args.effect
+    json.dump(scene, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    if args.to_unity:
+        dst = os.path.join(UNITY_RES, args.key)
+        if os.path.isdir(dst):
+            shutil.copy(path, os.path.join(dst, 'scene.json'))
+    print(f'{args.key}: effect = {args.effect}', flush=True)
+
+
 def load_keys(img, out):
     # 답지: Gemini(자동) + Claude(이 대화에서 직접 만든 경우 out_<key>/answers_claude.json). 실패하면 빈 목록 (N4)
     keys = {}
@@ -518,7 +548,9 @@ def build(args):
     sounds(sources, args.audio, out)
     timing['소리 생성'] = time.time() - t
     figures(img, near, sources, out)
-    scene = dict(title=args.title, artist=args.artist, year=args.year, caption=f'VLM 제목 추정: {title_guess}',
+    effect = pick_effect(sources, args.effect)
+    log(t0, f'    날씨 효과: {effect}' + (' (자동)' if args.effect == 'auto' else ''))
+    scene = dict(title=args.title, artist=args.artist, year=args.year, effect=effect, caption=f'VLM 제목 추정: {title_guess}',
                  depth_model=depth_model, depth_agreement=None if agree is None else round(agree, 3), audio_model=args.audio,
                  quality=q, dropped=dropped, name_warnings=[f"{HAN.sub('', n).strip() or n} (원래 '{n}')" for n in name_warnings], arcore_score=arcore['score'] if arcore['score'] is not None else -1, arcore=arcore, layers=layer_info,
                  sources=[{k: (round(s[k], 3) if isinstance(s[k], float) else s[k]) for k in SCENE_KEYS if k in s} for s in sources])
@@ -538,11 +570,15 @@ def main():
     ap.add_argument('--depth', choices=['auto', 'da2s', 'da3'], default='auto')
     ap.add_argument('--audio', choices=['sao1', 'sa3s', 'sa3m'], default=None)
     ap.add_argument('--regen', metavar='SOURCE_ID', help='이 소리원 하나만 새 시드로 다시 만들기')
+    ap.add_argument('--effect', choices=['auto', 'rain', 'snow', 'none'], default='auto',
+                    help='그림 위 날씨 효과. auto = 비 소리원 → rain, 눈 장면 → snow. 그림 경로 없이 --key와 주면 만든 그림의 효과만 바꿈')
     ap.add_argument('--to-unity', action='store_true')
     args = ap.parse_args()
     try:
         if args.regen:
             regen(args)
+        elif not args.image and args.effect != 'auto':
+            set_effect(args)
         else:
             if not args.image or not args.title:
                 ap.error('그림 경로와 --title이 필요함')

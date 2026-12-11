@@ -126,5 +126,6 @@
       "lufs": -28.1,
       "quiet": false
     }
-  ]
+  ],
+  "effect": "none"
 }

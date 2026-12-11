@@ -7,6 +7,7 @@ public class PaintingScene
     public string title;
     public string artist;
     public string year;
+    public string effect;       // 그림 위 날씨 효과: rain / snow / none (비어 있으면 'rain' 소리원이 있을 때만 비, 결정 G36)
     public SoundSourceData[] sources;
 }
 
@@ -15,7 +16,7 @@ public class SoundSourceData
 {
     public string id;
     public string label;        // 화면에 보일 이름 (예: 마차)
-    public string type;         // nature, people, vehicle, music → 음파 링 색
+    public string type;         // nature, people, animal, vehicle, music → 음파 링 색과 모양 (R5)
     public float u;             // 그림 가로 위치 0(왼쪽) ~ 1(오른쪽)
     public float v;             // 그림 세로 위치 0(위) ~ 1(아래)
     public float depth;         // 0(그림 표면) ~ 1(가장 깊은 곳). AI 깊이 추정 결과

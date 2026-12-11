@@ -1,0 +1,127 @@
+{
+  "title": "알프스를 넘는 나폴레옹",
+  "artist": "자크루이 다비드",
+  "year": "1801",
+  "effect": "none",
+  "caption": "VLM 제목 추정: Napoleon Crossing the Alps",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.91,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "2/2",
+      "invented": 0.0,
+      "invented_n": "0/3",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 100,
+  "arcore": {
+    "score": 100,
+    "picked": "q95.jpg",
+    "candidates": {
+      "q95.jpg": 100,
+      "q100.jpg": 100
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      856,
+      1024
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.26
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.501
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.673
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "horse_hooves",
+      "label": "말발굽 소리",
+      "type": "animal",
+      "u": 0.5,
+      "v": 0.85,
+      "depth": 0.1,
+      "file": "horse_hooves",
+      "volume": 0.8,
+      "description": "가파른 산비탈을 오르는 흰 말의 발굽이 바위 위에 박히는 소리.",
+      "prompt": "loud rhythmic hoofbeats of a white horse climbing a steep rocky mountain path, field recording",
+      "source_type": "point",
+      "object_en": "white horse's hooves",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.3,
+      "quiet": false
+    },
+    {
+      "id": "wind_cloak",
+      "label": "바람 소리",
+      "type": "nature",
+      "u": 0.65,
+      "v": 0.3,
+      "depth": 1.0,
+      "file": "wind_cloak",
+      "volume": 0.8,
+      "description": "나폴레옹의 붉은 망토를 강하게 휘어대는 바람 소리.",
+      "prompt": "strong wind blowing a large red fabric cloak violently, field recording",
+      "source_type": "ambient",
+      "object_en": "red cloak",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "soldiers_march",
+      "label": "군인 발걸음",
+      "type": "people",
+      "u": 0.1,
+      "v": 0.65,
+      "depth": 0.9,
+      "file": "soldiers_march",
+      "volume": 0.8,
+      "description": "배경에 있는 군인들이 바위 위에서 걸어가는 발걸음 소리.",
+      "prompt": "distant sound of soldiers marching on a rocky path, field recording",
+      "source_type": "point",
+      "object_en": "soldiers in background",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+[
+ {
+  "slug": "grandejatte",
+  "title": "그랑드자트 섬의 일요일 오후",
+  "artist": "쇠라",
+  "year": "1884",
+  "file": "grandejatte.jpg",
+  "commons": "File:A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1598
+  ],
+  "arcore": 100
+ },
+ {
+  "slug": "boatingparty",
+  "title": "뱃놀이 일행의 점심",
+  "artist": "르누아르",
+  "year": "1881",
+  "file": "boatingparty.jpg",
+  "commons": "File:Pierre-Auguste Renoir - Luncheon of the Boating Party - Google Art Project.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1778
+  ],
+  "arcore": 100
+ },
+ {
+  "slug": "childrensgames",
+  "title": "아이들의 놀이",
+  "artist": "브뤼헐",
+  "year": "1560",
+  "file": "childrensgames.jpg",
+  "commons": "File:Pieter Bruegel the Elder - Children’s Games - Google Art Project.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1743
+  ],
+  "arcore": 100
+ },
+ {
+  "slug": "proverbs",
+  "title": "네덜란드 속담",
+  "artist": "브뤼헐",
+  "year": "1559",
+  "file": "proverbs.jpg",
+  "commons": "File:Pieter Brueghel the Elder - The Dutch Proverbs - Google Art Project.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1699
+  ],
+  "arcore": 100
+ },
+ {
+  "slug": "babel",
+  "title": "바벨탑",
+  "artist": "브뤼헐",
+  "year": "1563",
+  "file": "babel.jpg",
+  "commons": "File:Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1756
+  ],
+  "arcore": 100
+ },
+ {
+  "slug": "thirdmay",
+  "title": "1808년 5월 3일",
+  "artist": "고야",
+  "year": "1814",
+  "file": "thirdmay.jpg",
+  "commons": "File:El Tres de Mayo, by Francisco de Goya, from Prado thin black margin.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1854
+  ],
+  "arcore": 85
+ },
+ {
+  "slug": "medusa",
+  "title": "메두사호의 뗏목",
+  "artist": "제리코",
+  "year": "1819",
+  "file": "medusa.jpg",
+  "commons": "File:JEAN LOUIS THÉODORE GÉRICAULT - La Balsa de la Medusa (Museo del Louvre, 1818-19).jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1638
+  ],
+  "arcore": 100
+ },
+ {
+  "slug": "temeraire",
+  "title": "전함 테메레르",
+  "artist": "터너",
+  "year": "1839",
+  "file": "temeraire.jpg",
+  "commons": "File:The Fighting Temeraire, JMW Turner, National Gallery.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1783
+  ],
+  "arcore": 35
+ },
+ {
+  "slug": "angelus",
+  "title": "만종",
+  "artist": "밀레",
+  "year": "1857",
+  "file": "angelus.jpg",
+  "commons": "File:Jean-François Millet (II) 001.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1996
+  ],
+  "arcore": 55
+ },
+ {
+  "slug": "rhone",
+  "title": "론강의 별이 빛나는 밤",
+  "artist": "반 고흐",
+  "year": "1888",
+  "file": "rhone.jpg",
+  "commons": "File:Vincent van Gogh - Starry Night - Google Art Project.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1854
+  ],
+  "arcore": 35
+ },
+ {
+  "slug": "wheatcrows",
+  "title": "까마귀가 나는 밀밭",
+  "artist": "반 고흐",
+  "year": "1890",
+  "file": "wheatcrows.jpg",
+  "commons": "File:Korenveld met kraaien - s0149V1962 - Van Gogh Museum.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1149
+  ],
+  "arcore": 0
+ },
+ {
+  "slug": "parasol",
+  "title": "양산을 든 여인",
+  "artist": "모네",
+  "year": "1875",
+  "file": "parasol.jpg",
+  "commons": "File:Claude Monet - Woman with a Parasol - Madame Monet and Her Son - Google Art Project.jpg",
+  "license": "Public domain",
+  "size": [
+   1932,
+   2400
+  ],
+  "arcore": 55
+ },
+ {
+  "slug": "impression",
+  "title": "인상, 해돋이",
+  "artist": "모네",
+  "year": "1872",
+  "file": "impression.jpg",
+  "commons": "File:Monet - Impression, Sunrise.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1862
+  ],
+  "arcore": 20
+ },
+ {
+  "slug": "venus",
+  "title": "비너스의 탄생",
+  "artist": "보티첼리",
+  "year": "1485",
+  "file": "venus.jpg",
+  "commons": "File:Sandro Botticelli - La nascita di Venere - Google Art Project - edited.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1508
+  ],
+  "arcore": 95
+ },
+ {
+  "slug": "napoleon",
+  "title": "알프스를 넘는 나폴레옹",
+  "artist": "다비드",
+  "year": "1801",
+  "file": "napoleon.jpg",
+  "commons": "File:Napoleon at the Great St. Bernard - Jacques-Louis David - Google Cultural Institute.jpg",
+  "license": "Public domain",
+  "size": [
+   2009,
+   2400
+  ],
+  "arcore": 100
+ },
+ {
+  "slug": "danceclass",
+  "title": "발레 수업",
+  "artist": "드가",
+  "year": "1874",
+  "file": "danceclass.jpg",
+  "commons": "File:Edgar Germain Hilaire Degas 021.jpg",
+  "license": "Public domain",
+  "size": [
+   2024,
+   2257
+  ],
+  "arcore": 100
+ },
+ {
+  "slug": "lastsupper",
+  "title": "최후의 만찬",
+  "artist": "레오나르도 다 빈치",
+  "year": "1498",
+  "file": "lastsupper.jpg",
+  "commons": "File:Leonardo da Vinci - The Last Supper high res.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1305
+  ],
+  "arcore": 65
+ },
+ {
+  "slug": "floorscrapers",
+  "title": "마루를 깎는 사람들",
+  "artist": "카유보트",
+  "year": "1875",
+  "file": "floorscrapers.jpg",
+  "commons": "File:Gustave Caillebotte - The Floor Planers - Google Art Project.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1686
+  ],
+  "arcore": 50
+ },
+ {
+  "slug": "ssireum",
+  "title": "씨름",
+  "artist": "김홍도",
+  "year": "18세기",
+  "file": "ssireum.jpg",
+  "commons": "File:Danwon Ssireum.jpg",
+  "license": "Public domain",
+  "size": [
+   1994,
+   2400
+  ],
+  "arcore": 55
+ },
+ {
+  "slug": "seodang",
+  "title": "서당",
+  "artist": "김홍도",
+  "year": "18세기",
+  "file": "seodang.jpg",
+  "commons": "File:Danwon Seodang.jpg",
+  "license": "Public domain",
+  "size": [
+   2045,
+   2400
+  ],
+  "arcore": 60
+ },
+ {
+  "slug": "waterlilies",
+  "title": "수련 연못 위의 다리",
+  "artist": "모네",
+  "year": "1899",
+  "file": "waterlilies.jpg",
+  "commons": "File:Bridge Over a Pond of Water Lilies, Claude Monet 1899.jpg",
+  "license": "Public domain",
+  "size": [
+   1921,
+   2400
+  ],
+  "arcore": 90
+ },
+ {
+  "slug": "littlestreet",
+  "title": "작은 거리",
+  "artist": "페르메이르",
+  "year": "1658",
+  "file": "littlestreet.jpg",
+  "commons": "File:Johannes Vermeer - Gezicht op huizen in Delft, bekend als 'Het straatje' - Google Art Project.jpg",
+  "license": "Public domain",
+  "size": [
+   1938,
+   2400
+  ],
+  "arcore": 95
+ },
+ {
+  "slug": "peasantdance",
+  "title": "농민의 춤",
+  "artist": "브뤼헐",
+  "year": "1567",
+  "file": "peasantdance.jpg",
+  "commons": "File:Pieter Bruegel the Elder - The Peasant Dance - WGA3499.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1671
+  ],
+  "arcore": 80
+ },
+ {
+  "slug": "carnivallent",
+  "title": "사육제와 사순절의 싸움",
+  "artist": "브뤼헐",
+  "year": "1559",
+  "file": "carnivallent.jpg",
+  "commons": "File:The Fight Between Carnival and Lent.jpg",
+  "license": "Public domain",
+  "size": [
+   2400,
+   1749
+  ],
+  "arcore": 65
+ },
+ {
+  "slug": "starrynight",
+  "title": "별이 빛나는 밤",
+  "artist": "반 고흐",
+  "year": "1889",
+  "file": "starrynight.jpg",
+  "commons": "File:VanGogh-starry night ballance1.jpg",
+  "license": "Public domain",
+  "size": [
+   1879,
+   1500
+  ],
+  "arcore": 85
+ }
+]

@@ -215,7 +215,7 @@ MonoBehaviour:
   flipDepth: 0
   showDebugCorner: 0
   editorPreview: 1
-  previewDistance: 2
+  previewDistance: 7
   previewGap: 0.15
 --- !u!4 &75386647
 Transform:

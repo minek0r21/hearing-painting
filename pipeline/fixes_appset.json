@@ -1,0 +1,173 @@
+{
+  "p006": {
+    "rename": {
+      "people_talking": "웅성거림",
+      "people_footsteps": "발소리",
+      "sailboat": "돛단배"
+    }
+  },
+  "p007": {
+    "rename": {
+      "people_drinking": "잔 기울이는 소리",
+      "people_glass_clink": "잔 부딪는 소리"
+    }
+  },
+  "p008": {
+    "rename": {
+      "crowd_murmur": "군중 웅성거림"
+    }
+  },
+  "p009": {
+    "rename": {
+      "marching_footsteps": "행진 발소리"
+    }
+  },
+  "p010": {
+    "rename": {
+      "children_playing": "아이들 노는 소리",
+      "adults_talking": "어른들 대화",
+      "water_running": "개울물"
+    },
+    "replace": {
+      "drum_beating": {
+        "id": "hoop_rolling",
+        "label": "굴렁쇠 소리",
+        "type": "people",
+        "u": 0.61,
+        "v": 0.92,
+        "prompt": "wooden hoops rolling and clacking on hard ground, children running behind, field recording",
+        "object_en": "children rolling large wooden hoops",
+        "description": "아이들이 나무 굴렁쇠를 굴리는 소리",
+        "source_type": "point"
+      }
+    }
+  },
+  "p011": {
+    "rename": {
+      "construction_workers": "공사 소리",
+      "sea_waves": "파도",
+      "ships": "배 삐걱임",
+      "crowd": "웅성거림"
+    }
+  },
+  "p012": {
+    "rename": {
+      "people_shouting": "비명",
+      "people_struggling": "몸부림"
+    }
+  },
+  "p014": {
+    "rename": {
+      "ballet_class_footsteps": "토슈즈 소리"
+    }
+  },
+  "p016": {
+    "replace": {
+      "falling_bodies": {
+        "id": "rifles_ready",
+        "label": "총 겨누는 소리",
+        "type": "people",
+        "u": 0.76,
+        "v": 0.55,
+        "prompt": "soldiers cocking flintlock muskets, metal clicks and boots shuffling on gravel, field recording",
+        "object_en": "firing squad soldiers aiming rifles",
+        "description": "병사들이 총을 장전하고 겨누는 소리",
+        "source_type": "point"
+      }
+    }
+  },
+  "p017": {
+    "replace": {
+      "bridge_rustle": {
+        "id": "leaves_rustle",
+        "label": "나뭇잎 바람 소리",
+        "type": "nature",
+        "u": 0.5,
+        "v": 0.15,
+        "prompt": "gentle breeze rustling through willow leaves and garden foliage, field recording",
+        "object_en": "weeping willows and dense garden foliage",
+        "description": "바람에 버드나무 잎이 스치는 소리",
+        "source_type": "ambient"
+      }
+    }
+  },
+  "p018": {
+    "rename": {
+      "woman_singing": "노래하는 여인"
+    },
+    "replace": {
+      "dog_barking": {
+        "id": "children_playing",
+        "label": "아이들 노는 소리",
+        "type": "people",
+        "u": 0.61,
+        "v": 0.87,
+        "prompt": "two small children quietly chattering and playing on a brick pavement, field recording",
+        "object_en": "two children playing on the pavement",
+        "description": "길가에서 노는 두 아이",
+        "source_type": "point"
+      },
+      "woman_sweeping": {
+        "id": "woman_washing",
+        "label": "빨래하는 소리",
+        "type": "people",
+        "u": 0.42,
+        "v": 0.78,
+        "prompt": "water splashing and cloth scrubbing in a wooden barrel in a narrow alley, field recording",
+        "object_en": "woman washing at a barrel in the alleyway",
+        "description": "골목에서 통에 물을 받아 씻는 여인",
+        "source_type": "point"
+      }
+    }
+  },
+  "p019": {
+    "rename": {
+      "man_pouring": "술 따르는 소리",
+      "crowd_talking": "하객들 이야기"
+    },
+    "replace": {
+      "man_playing_horn": {
+        "id": "bagpipe",
+        "label": "백파이프",
+        "type": "music",
+        "u": 0.26,
+        "v": 0.39,
+        "prompt": "folk bagpipe music playing at a lively village feast, field recording",
+        "object_en": "bagpiper in red tunic",
+        "description": "붉은 옷의 악사가 부는 백파이프",
+        "source_type": "point"
+      }
+    }
+  },
+  "p020": {
+    "rename": {
+      "crowd_talking": "웅성거림",
+      "children_playing": "아이들 노는 소리"
+    }
+  },
+  "p021": {
+    "rename": {
+      "waterfall_cascade": "폭포 소리",
+      "wind_through_trees": "솔바람 소리"
+    }
+  },
+  "p023": {
+    "rename": {
+      "swirling_wind": "소용돌이 밤바람",
+      "distant_church_bell": "마을 종소리"
+    },
+    "add": [
+      {
+        "id": "cypress_rustle",
+        "label": "사이프러스 흔들림",
+        "type": "nature",
+        "u": 0.2,
+        "v": 0.55,
+        "prompt": "tall cypress tree swaying and rustling in strong night wind, field recording",
+        "object_en": "tall dark cypress tree",
+        "description": "바람에 흔들리는 사이프러스 나무",
+        "source_type": "point"
+      }
+    ]
+  }
+}

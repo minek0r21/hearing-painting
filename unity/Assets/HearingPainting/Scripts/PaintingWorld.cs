@@ -19,11 +19,14 @@ public class PaintingWorld : MonoBehaviour
     [Tooltip("그림 텍스처를 넣은 재질 (URP Unlit, Render Face Both). 입체 창문에 쓰임")]
     public Material paintingMaterial;
 
-    [Header("비 효과 (이 id의 소리원이 있을 때만)")]
+    [Header("날씨 효과 (scene.json effect = rain / snow, 결정 G36)")]
+    [Tooltip("scene.json에 effect가 없는 예전 묶음: 이 id의 소리원이 있으면 비")]
     public bool showRain = true;
     public string rainSourceId = "rain";
     [Tooltip("초당 빗방울 수. 빗소리가 클수록 이보다 늘어남")]
     public float rainRate = 350f;
+    [Tooltip("초당 눈송이 수. 바람 소리원이 있으면 그 소리를 따라 조금 늘고 줆")]
+    public float snowRate = 70f;
 
     [Header("에디터 미리보기 (폰 없이 Play할 때 그림 크기, m)")]
     public Vector2 previewSize = new Vector2(0.5f, 0.38f);
@@ -40,13 +43,22 @@ public class PaintingWorld : MonoBehaviour
     public bool Pulled { get; private set; }
     public bool PullBusy => Pulled || pullRaw > 0f;
     public bool Hidden { get; private set; }     // 다른 그림을 끌어내는 동안 숨김
+
+    // 사라짐·교체 (C6, 결정 4-5 규칙 1·2): Vanished = 목표 상태, Presence = 0(사라짐)~1(보임)로 부드럽게
+    public bool Vanished { get; private set; }
+    public float Presence { get; private set; } = 1f;
+    public bool Gone => Vanished && Presence <= 0f;
+    public bool Shown => !Hidden && Presence > 0f;   // 화면에 보이고 조작할 수 있음
+
+    // 앵커 (C3): 생성 위치에 둔 ARAnchor의 자식이 되어 공간 보정을 따라감
+    public ARAnchor Anchor { get; private set; }
     float pullRaw;      // 0~1 선형 진행
     float pullT;        // 0~1 부드럽게 가속·감속한 진행
 
     DepthMap depthMap;
     PaintingFrame frame;
     DepthWindow depthWindow;
-    RainEffect rain;
+    WeatherEffect weather;
     Transform debugCorner;
     bool layoutDirty;
     float openTime;
@@ -54,7 +66,23 @@ public class PaintingWorld : MonoBehaviour
 
     float VSign => Manager.flipVertical ? -1f : 1f;
     float DSign => Manager.flipDepth ? 1f : -1f;     // 기본: 이미지 법선(+y)의 반대쪽 = 그림 뒤
-    float Eye => Manager.viewDistance * Size.x;
+    float Eye => (Manager.adaptiveEye && eyeWidths > 0f ? eyeWidths : Manager.viewDistance) * Size.x;
+    float eyeWidths = -1f;      // 기준 시점 거리 (그림 너비 배). adaptiveEye면 그림이 나타날 때·꺼낼 때의 실제 폰 거리
+
+    // 기준 시점 거리를 지금 폰과 그림 평면 사이 거리로 한 번 잼. 계속 따라가면 폰이 움직일 때마다 창문 모양이 바뀌어
+    // 불안정해 보임(12/04 실기기) → 그림이 나타날 때와 꺼낼 때만 재고 그 사이에는 고정. 다른 거리에서 볼 때
+    // 테두리 밖으로 나오는 부분은 창문 구멍(스텐실)이 가림
+    void SnapEye()
+    {
+        if (!Manager.adaptiveEye || Size.x <= 0f)
+            return;
+        Camera cam = Camera.main;
+        if (cam == null)
+            return;
+        float d = Mathf.Abs(Vector3.Dot(cam.transform.position - transform.position, transform.up));
+        eyeWidths = Mathf.Clamp(d / Size.x, Manager.minEye, Manager.maxEye);
+        layoutDirty = true;
+    }
 
     // 프리팹을 생성한 직후 한 번 부른다. AI 결과를 못 찾으면 false
     public bool Setup(PaintingSoundWorld manager, Vector2 size)
@@ -81,7 +109,7 @@ public class PaintingWorld : MonoBehaviour
             depthWindow.transform.SetParent(transform, false);
             depthWindow.Init(paintingMaterial, depthMap, manager.popLayers, manager.popLayerMaterial,
                              manager.lineMaterial, manager.revealWireEvery,
-                             manager.useBakedLayers ? BakedLayerFolder() : null);
+                             manager.useBakedLayers ? BakedLayerFolder() : null, manager.windowAperture);
             depthWindow.StartReveal(manager.revealScanTime, manager.revealOpenDelay + manager.openDuration);
         }
 
@@ -102,13 +130,19 @@ public class PaintingWorld : MonoBehaviour
             Sources.Add(source);
         }
 
+        // 날씨: scene.json effect가 있으면 그대로, 없으면(예전 묶음) 'rain' 소리원이 있을 때만 비
         SoundSource rainSource = Sources.Find(s => s.Data.id == rainSourceId);
-        if (showRain && rainSource != null)
+        WeatherEffect.Kind? kind = string.IsNullOrEmpty(Scene.effect)
+            ? (showRain && rainSource != null ? WeatherEffect.Kind.Rain : (WeatherEffect.Kind?)null)
+            : WeatherEffect.Parse(Scene.effect);
+        if (kind.HasValue && manager.showWeather)
         {
-            rain = new GameObject("Rain").AddComponent<RainEffect>();
-            rain.transform.SetParent(transform, false);
-            rain.Init(manager.lineMaterial, rainSource);
-            rain.baseRate = rainRate;
+            SoundSource linked = kind == WeatherEffect.Kind.Rain
+                ? rainSource
+                : Sources.Find(s => s.Data.id.Contains("wind"));
+            weather = new GameObject(kind.ToString()).AddComponent<WeatherEffect>();
+            weather.transform.SetParent(transform, false);
+            weather.Init(kind.Value, manager.lineMaterial, linked, kind == WeatherEffect.Kind.Rain ? rainRate : snowRate);
         }
 
         if (manager.showDebugCorner)
@@ -119,6 +153,7 @@ public class PaintingWorld : MonoBehaviour
             debugCorner.SetParent(transform, false);
         }
 
+        SnapEye();
         Layout();
         return true;
     }
@@ -135,6 +170,18 @@ public class PaintingWorld : MonoBehaviour
             openAmount = Mathf.SmoothStep(0f, 1f, (openTime - Manager.revealOpenDelay) / Manager.openDuration);
             layoutDirty = true;
         }
+        // 사라짐·다시 나타남: Presence를 vanishFade초 동안 0 또는 1로. 0이 되면 그리기를 끔
+        float presenceTarget = Vanished ? 0f : 1f;
+        if (!Mathf.Approximately(Presence, presenceTarget))
+        {
+            bool wasGone = Presence <= 0f;
+            Presence = Mathf.MoveTowards(Presence, presenceTarget, Time.deltaTime / Mathf.Max(Manager.vanishFade, 0.01f));
+            if (wasGone != (Presence <= 0f))
+                ApplyVisibility();
+            if (weather != null)
+                weather.SetVisible(Presence);
+            layoutDirty = true;
+        }
         // 끌어내기: 목표(0 또는 1)를 향해 popDuration 동안 진행
         float pullTarget = Pulled ? 1f : 0f;
         if (!Mathf.Approximately(pullRaw, pullTarget))
@@ -148,7 +195,7 @@ public class PaintingWorld : MonoBehaviour
             layoutDirty = false;
             Layout();
         }
-        if (depthWindow != null && !Hidden)
+        if (depthWindow != null && Shown)
             depthWindow.UpdateReveal(Time.deltaTime);
     }
 
@@ -176,6 +223,8 @@ public class PaintingWorld : MonoBehaviour
     public void TogglePull()
     {
         Pulled = !Pulled;
+        if (Pulled && pullT <= 0f)
+            SnapEye();      // 꺼내는 순간의 거리에서 층이 맞물리게
         frame.Pulse();
         layoutDirty = true;
     }
@@ -184,10 +233,63 @@ public class PaintingWorld : MonoBehaviour
     public void SetHidden(bool hidden)
     {
         Hidden = hidden;
+        ApplyVisibility();
+    }
+
+    // 숨김(끌어내기 중 다른 그림)과 사라짐(C6)을 함께 반영해 그리기를 켜고 끈다
+    void ApplyVisibility()
+    {
+        bool show = Shown;
         foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
-            r.enabled = !hidden;
-        if (!hidden && depthWindow != null)
+            r.enabled = show;
+        if (show && depthWindow != null)
             depthWindow.ReapplyVisibility();
+        foreach (SoundSource s in Sources)
+            s.RefreshMarkers();
+    }
+
+    // C6 규칙 1·2: 보여야 할 곳에서 추적이 안 되거나 같은 자리에 더 최근 그림이 나타나면 소리와 함께 사라짐.
+    // 지우지 않고 남겨 두었다가 다시 안정적으로 인식되면 Reappear로 새 위치에 나타남
+    public void Vanish()
+    {
+        if (Vanished)
+            return;
+        Vanished = true;
+        layoutDirty = true;
+    }
+
+    public void Reappear(Vector3 position, Quaternion rotation, Vector2 size)
+    {
+        transform.SetPositionAndRotation(position, rotation);
+        if (size.x > 0.02f && Mathf.Abs(size.x - Size.x) > Manager.sizeTolerance * Size.x)
+            Size = size;
+        offTimer = jumpTimer = sizeTimer = 0f;
+        correcting = false;
+        Vanished = false;
+        SnapEye();
+        frame.Pulse();
+        layoutDirty = true;
+    }
+
+    // ---------- 앵커 (C3) ----------
+
+    public void SetAnchor(ARAnchor anchor)
+    {
+        ARAnchor old = Anchor;
+        Anchor = anchor;
+        transform.SetParent(anchor != null ? anchor.transform : null, true);   // 화면 위치는 그대로
+        if (old != null && old != anchor)
+            Manager.RemoveAnchor(old);
+    }
+
+    // 앵커에서 그림이 많이 옮겨졌으면(추적 보정으로) 지금 위치에 새 앵커가 필요함
+    public bool NeedsReanchor => Anchor != null && !correcting && !PullBusy
+        && Vector3.Distance(Anchor.transform.position, transform.position) > Manager.reanchorDistance * Mathf.Max(Size.x, 0.05f);
+
+    void OnDestroy()
+    {
+        if (Anchor != null && Manager != null)
+            Manager.RemoveAnchor(Anchor);
     }
 
     // 추적 안정화 상태 (C4·C5·C2)
@@ -309,7 +411,8 @@ public class PaintingWorld : MonoBehaviour
     public string StatsLine()
     {
         float span = shown.Count > 1 ? shown[shown.Count - 1].t - shown[0].t : 0f;
-        return $"jitter {JitterMm(shown):0.0} mm (raw {JitterMm(raw):0.0})  jumps/min {shownJumps.Count} (raw {rawJumps.Count})  size {Size.x * 100f:0.0} cm  [{span:0}s]";
+        string state = (Vanished ? " VANISHED" : "") + (Anchor != null ? " anchored" : "") + (PullBusy ? " pulled" : "");
+        return $"jitter {JitterMm(shown):0.0} mm (raw {JitterMm(raw):0.0})  jumps/min {shownJumps.Count} (raw {rawJumps.Count})  size {Size.x * 100f:0.0} cm  [{span:0}s]{state}";
     }
 
     public float ChangeDepthScale(float delta)
@@ -324,12 +427,14 @@ public class PaintingWorld : MonoBehaviour
     {
         float w = Size.x;
         float h = Size.y;
-        float amount = DepthScale * Manager.depthRatio * openAmount;
+        float amount = DepthScale * Manager.depthRatio * openAmount * Presence;   // 사라질 때는 평평하게 닫힘
         // 끌어내기(팝업): 크기는 1배 → popScale배, 가장 가까운 층은 (펼친 폭 × popDepthRatio)만큼 방 쪽으로
         float eased = Mathf.SmoothStep(0f, 1f, pullT);
         float scale = Mathf.Lerp(1f, Manager.popScale, eased);
         float visualScale = Mathf.Lerp(1f, Manager.popVisualScale, eased);
         float pullDepth = Manager.popDepthRatio * w * Manager.popScale * DepthScale;
+        if (Manager.adaptiveEye)
+            pullDepth = Mathf.Min(pullDepth, 0.6f * Eye);   // 가까이서 꺼내도 가장 가까운 층이 폰을 지나치지 않게 (보는 거리의 60%까지)
 
         foreach (SoundSource s in Sources)
         {
@@ -377,8 +482,8 @@ public class PaintingWorld : MonoBehaviour
         frame.SetSize(w, h);
         if (depthWindow != null)
             depthWindow.SetShape(w, h, VSign, DSign, amount, Eye, pullT, Manager.popScale, pullDepth, Manager.popPerspective);
-        if (rain != null)
-            rain.SetShape(w * scale, h * scale, VSign, DSign, amount, openAmount);
+        if (weather != null)
+            weather.SetShape(w * scale, h * scale, VSign, DSign, amount, openAmount);
 
         if (debugCorner != null)
         {

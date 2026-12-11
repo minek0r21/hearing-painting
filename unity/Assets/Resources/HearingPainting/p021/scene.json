@@ -1,0 +1,114 @@
+{
+  "title": "인왕제색도",
+  "artist": "정선",
+  "year": "1751",
+  "effect": "none",
+  "caption": "VLM 제목 추정: 인왕제색도",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.889,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "2/2",
+      "invented": 0.0,
+      "invented_n": "0/2",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 80,
+  "arcore": {
+    "score": 80,
+    "picked": "original.jpg",
+    "candidates": {
+      "original.jpg": 80,
+      "q95.jpg": 80,
+      "q100.jpg": 80
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      592
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.255
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.489
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.553
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "waterfall_cascade",
+      "label": "폭포 소리",
+      "type": "nature",
+      "u": 0.63,
+      "v": 0.22,
+      "depth": 0.5,
+      "file": "waterfall_cascade",
+      "volume": 0.8,
+      "description": "산비탈에서 떨어지는 폭포의 물소리가 들린다.",
+      "prompt": "sound of water cascading down a rocky mountain cliff, flowing water, field recording",
+      "source_type": "point",
+      "object_en": "waterfall",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "wind_through_trees",
+      "label": "솔바람 소리",
+      "type": "nature",
+      "u": 0.75,
+      "v": 0.6,
+      "depth": 1.0,
+      "file": "wind_through_trees",
+      "volume": 0.8,
+      "description": "바람이 나무 사이를 스쳐가는 소리가 들린다.",
+      "prompt": "sound of wind blowing through pine trees, rustling leaves, field recording",
+      "source_type": "ambient",
+      "object_en": "pine trees",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 폭포소리 → 폭포 소리",
+    "이름 바람소리 → 솔바람 소리"
+  ]
+}

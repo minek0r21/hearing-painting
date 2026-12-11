@@ -1,0 +1,166 @@
+{
+  "title": "농민의 결혼식",
+  "artist": "피터르 브뤼헐",
+  "year": "1567",
+  "effect": "none",
+  "caption": "VLM 제목 추정: The Wedding Feast at Tournai",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.986,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "4/4",
+      "invented": 0.0,
+      "invented_n": "0/4",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 100,
+  "arcore": {
+    "score": 100,
+    "picked": "q95.jpg",
+    "candidates": {
+      "original.jpg": 95,
+      "q95.jpg": 100,
+      "q100.jpg": 95
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      704
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.251,
+        "visible": 0.266
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.514
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.654
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "crowd_talking",
+      "label": "하객들 이야기",
+      "type": "people",
+      "u": 0.45,
+      "v": 0.45,
+      "depth": 1.0,
+      "file": "crowd_talking",
+      "volume": 0.8,
+      "description": "많은 사람들이 모여 앉아 식사하고 대화하는 소리가 난다.",
+      "prompt": "crowd of people talking and eating at a long wooden table in a rustic hall, ambient chatter, field recording",
+      "source_type": "ambient",
+      "object_en": "group of people talking and eating",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "man_pouring",
+      "label": "술 따르는 소리",
+      "type": "people",
+      "u": 0.07,
+      "v": 0.65,
+      "depth": 0.1,
+      "file": "man_pouring",
+      "volume": 0.8,
+      "description": "남자가 큰 항아리에서 잔에 술을 따르는 소리가 들린다.",
+      "prompt": "man pouring liquid from a large ceramic jug into a cup, liquid pouring sound, field recording",
+      "source_type": "point",
+      "object_en": "man pouring wine from jug",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.2,
+      "quiet": false
+    },
+    {
+      "id": "man_serving",
+      "label": "접시 옮기는 소리",
+      "type": "people",
+      "u": 0.55,
+      "v": 0.65,
+      "depth": 0.9,
+      "file": "man_serving",
+      "volume": 0.8,
+      "description": "남자가 접시들을 들고 걸어가는 발걸음과 접시가 탁자 위에 내려놓이는 소리가 들린다.",
+      "prompt": "man walking while carrying a wooden tray with plates, footsteps and clinking ceramic sounds, field recording",
+      "source_type": "point",
+      "object_en": "man carrying tray of plates",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.3,
+      "quiet": false
+    },
+    {
+      "id": "bagpipe",
+      "label": "백파이프",
+      "type": "music",
+      "u": 0.26,
+      "v": 0.39,
+      "depth": 0.9,
+      "file": "bagpipe",
+      "volume": 0.8,
+      "description": "붉은 옷의 악사가 부는 백파이프",
+      "prompt": "folk bagpipe music playing at a lively village feast, field recording",
+      "source_type": "point",
+      "object_en": "bagpiper in red tunic",
+      "by": "manual",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 술 따는 소리 → 술 따르는 소리",
+    "이름 사람들의 말소리 → 하객들 이야기",
+    "교체 호프 소리(man_playing_horn) → 백파이프(bagpipe)"
+  ],
+  "quality_before_fix": {
+    "gemini": {
+      "required_found": 0.75,
+      "required": "3/4",
+      "invented": 0.25,
+      "invented_n": "1/4",
+      "missed": [
+        "백파이프 연주 소리"
+      ],
+      "invented_items": [
+        "호프 소리 (not_visible)"
+      ],
+      "judge": "gemini-4-neon"
+    }
+  }
+}

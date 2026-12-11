@@ -1,0 +1,146 @@
+{
+  "title": "별이 빛나는 밤",
+  "artist": "빈센트 반 고흐",
+  "year": "1889",
+  "effect": "none",
+  "caption": "VLM 제목 추정: 별이 빛나는 밤",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.778,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "2/2",
+      "invented": 0.0,
+      "invented_n": "0/3",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 85,
+  "arcore": {
+    "score": 85,
+    "picked": "q95.jpg",
+    "candidates": {
+      "original.jpg": 60,
+      "q95.jpg": 85,
+      "q100.jpg": 75
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      816
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.261
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.496
+      },
+      {
+        "index": 2,
+        "area": 0.251,
+        "visible": 0.729
+      },
+      {
+        "index": 3,
+        "area": 0.248,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "swirling_wind",
+      "label": "소용돌이 밤바람",
+      "type": "nature",
+      "u": 0.25,
+      "v": 0.4,
+      "depth": 1.0,
+      "file": "swirling_wind",
+      "volume": 0.8,
+      "description": "작은 마을과 사이프러스 나무 위로 강하게 불어오는 바람 소리가 들린다.",
+      "prompt": "strong wind howling through trees and swirling across the night sky, field recording",
+      "source_type": "ambient",
+      "object_en": "swirling sky and cypress tree",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "distant_church_bell",
+      "label": "마을 종소리",
+      "type": "people",
+      "u": 0.56,
+      "v": 0.75,
+      "depth": 0.5,
+      "file": "distant_church_bell",
+      "volume": 0.8,
+      "description": "마을 중앙의 교회 종탑에서 멀리 울리는 종소리가 들린다.",
+      "prompt": "distant church bell tolling softly in the night, field recording",
+      "source_type": "point",
+      "object_en": "church steeple",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "cypress_rustle",
+      "label": "사이프러스 흔들림",
+      "type": "nature",
+      "u": 0.2,
+      "v": 0.55,
+      "prompt": "tall cypress tree swaying and rustling in strong night wind, field recording",
+      "object_en": "tall dark cypress tree",
+      "description": "바람에 흔들리는 사이프러스 나무",
+      "source_type": "point",
+      "file": "cypress_rustle",
+      "by": "manual",
+      "volume": 0.8,
+      "depth": 0.16901960968971252,
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 바람 → 소용돌이 밤바람",
+    "이름 종소리 → 마을 종소리",
+    "추가 사이프러스 흔들림(cypress_rustle)"
+  ],
+  "quality_before_fix": {
+    "gemini": {
+      "required_found": 0.5,
+      "required": "1/2",
+      "invented": 0.0,
+      "invented_n": "0/2",
+      "missed": [
+        "사이프러스 나무 바람에 흔들리는 소리"
+      ],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "title": "우유 따르는 여인",
+  "artist": "요하네스 페르메이르",
+  "year": "1658",
+  "effect": "none",
+  "caption": "VLM 제목 추정: 우유 따르는 여인",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.876,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "1/1",
+      "invented": 0.0,
+      "invented_n": "0/1",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 75,
+  "arcore": {
+    "score": 75,
+    "picked": "original.jpg",
+    "candidates": {
+      "original.jpg": 75,
+      "q95.jpg": 75,
+      "q100.jpg": 75
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      912,
+      1024
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.258
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.431
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.572
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "milk_pouring",
+      "label": "우유 따르는 소리",
+      "type": "people",
+      "u": 0.35,
+      "v": 0.5,
+      "depth": 0.5,
+      "file": "milk_pouring",
+      "volume": 0.8,
+      "description": "여인이 항아리에서 우유를 부을 때 나는 맑고 부드러운 흐르는 소리",
+      "prompt": "soft liquid pouring sound from ceramic jug into bowl, quiet kitchen setting, field recording",
+      "source_type": "point",
+      "object_en": "woman pouring milk from jug",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    }
+  ]
+}

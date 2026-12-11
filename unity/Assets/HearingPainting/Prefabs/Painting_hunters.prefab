@@ -49,7 +49,8 @@ MonoBehaviour:
   soundFolder: HearingPainting/hunters/sounds
   depthMapPath: HearingPainting/hunters/depth
   paintingMaterial: {fileID: 2100000, guid: 8f6c6a3eb5ce4cfe878addcd08c6bf80, type: 2}
-  showRain: 1
+  showRain: 0
   rainSourceId: rain
   rainRate: 350
-  previewSize: {x: 0.5, y: 0.356}
+  snowRate: 70
+  previewSize: {x: 0.5, y: 0.25}

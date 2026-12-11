@@ -1,0 +1,154 @@
+{
+  "title": "바벨탑",
+  "artist": "피터르 브뤼헐",
+  "year": "1563",
+  "effect": "none",
+  "caption": "VLM 제목 추정: The Tower of Babel",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.983,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 0.5,
+      "required": "2/4",
+      "invented": 0.0,
+      "invented_n": "0/4",
+      "missed": [
+        "석공들의 돌 쪼는 망치와 정 소리",
+        "왕과 수행원들의 대화와 웅성거림"
+      ],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 100,
+  "arcore": {
+    "score": 100,
+    "picked": "q100.jpg",
+    "candidates": {
+      "q95.jpg": 95,
+      "q100.jpg": 100
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      752
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.254
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.466
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.522
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "construction_workers",
+      "label": "공사 소리",
+      "type": "people",
+      "u": 0.45,
+      "v": 0.85,
+      "depth": 0.488,
+      "file": "construction_workers",
+      "volume": 0.8,
+      "description": "바벨탑을 짓는 노동자들의 작업 소리와 대화.",
+      "prompt": "loud construction sounds, hammering, shouting, and heavy breathing of workers building a massive tower, field recording",
+      "source_type": "point",
+      "object_en": "construction workers",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "sea_waves",
+      "label": "파도",
+      "type": "nature",
+      "u": 0.9,
+      "v": 0.8,
+      "depth": 0.868,
+      "file": "sea_waves",
+      "volume": 0.8,
+      "description": "바다에서 일렁이는 파도 소리.",
+      "prompt": "gentle sound of ocean waves lapping against the shore, field recording",
+      "source_type": "point",
+      "object_en": "sea waves",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "ships",
+      "label": "배 삐걱임",
+      "type": "vehicle",
+      "u": 0.95,
+      "v": 0.75,
+      "depth": 0.9,
+      "file": "ships",
+      "volume": 0.8,
+      "description": "항구에서 정박한 배들의 물결치는 소리.",
+      "prompt": "rustling sound of sails and creaking wood of ships bobbing in the water, field recording",
+      "source_type": "point",
+      "object_en": "ships",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "crowd",
+      "label": "웅성거림",
+      "type": "people",
+      "u": 0.15,
+      "v": 0.8,
+      "depth": 0.1,
+      "file": "crowd",
+      "volume": 0.8,
+      "description": "바벨탑 아래에 모여 있는 많은 사람들의 웅성거림.",
+      "prompt": "distant murmuring and chatter of a large crowd of people standing in a city, field recording",
+      "source_type": "point",
+      "object_en": "crowd of people",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 노동자 → 공사 소리",
+    "이름 바다 → 파도",
+    "이름 선박 → 배 삐걱임",
+    "이름 사람들 → 웅성거림"
+  ]
+}

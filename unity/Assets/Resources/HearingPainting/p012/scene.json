@@ -1,0 +1,169 @@
+{
+  "title": "메두사호의 뗏목",
+  "artist": "테오도르 제리코",
+  "year": "1819",
+  "effect": "none",
+  "caption": "VLM 제목 추정: 메두사호의 뗏목",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.97,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 0.75,
+      "required": "3/4",
+      "invented": 0.0,
+      "invented_n": "0/5",
+      "missed": [
+        "바람에 펄럭이는 돛과 돛대 소리"
+      ],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 100,
+  "arcore": {
+    "score": 100,
+    "picked": "q100.jpg",
+    "candidates": {
+      "q95.jpg": 80,
+      "q100.jpg": 100
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      696
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.259
+      },
+      {
+        "index": 1,
+        "area": 0.251,
+        "visible": 0.485
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.59
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "people_shouting",
+      "label": "비명",
+      "type": "people",
+      "u": 0.65,
+      "v": 0.3,
+      "depth": 1.0,
+      "file": "people_shouting",
+      "volume": 0.8,
+      "description": "뗏목 위에서 비명을 지르는 사람들의 목소리",
+      "prompt": "men screaming in panic on a wooden raft during a storm, field recording",
+      "source_type": "ambient",
+      "object_en": "people shouting on the raft",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "people_crying",
+      "label": "울음",
+      "type": "people",
+      "u": 0.3,
+      "v": 0.65,
+      "depth": 0.1,
+      "file": "people_crying",
+      "volume": 0.8,
+      "description": "뗏목에 쓰러진 남자가 슬퍼하며 우는 소리",
+      "prompt": "a man crying on a wooden raft, field recording",
+      "source_type": "point",
+      "object_en": "man crying on the raft",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "people_struggling",
+      "label": "몸부림",
+      "type": "people",
+      "u": 0.5,
+      "v": 0.5,
+      "depth": 0.602,
+      "file": "people_struggling",
+      "volume": 0.8,
+      "description": "뗏목 위에서 몸부림치는 사람들의 격렬한 움직임 소리",
+      "prompt": "people struggling and pushing each other on a wooden raft, field recording",
+      "source_type": "point",
+      "object_en": "people struggling on the raft",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.2,
+      "quiet": false
+    },
+    {
+      "id": "sea_waves",
+      "label": "파도",
+      "type": "nature",
+      "u": 0.2,
+      "v": 0.6,
+      "depth": 0.9,
+      "file": "sea_waves",
+      "volume": 0.8,
+      "description": "거친 바다 파도가 뗏목을 치며 부서지는 소리",
+      "prompt": "violent ocean waves crashing against a wooden raft, field recording",
+      "source_type": "point",
+      "object_en": "churning sea waves",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    },
+    {
+      "id": "wind_howling",
+      "label": "바람",
+      "type": "nature",
+      "u": 0.5,
+      "v": 0.1,
+      "depth": 1.0,
+      "file": "wind_howling",
+      "volume": 0.8,
+      "description": "폭풍우가 몰아치는 하늘에서 불어오는 거친 바람 소리",
+      "prompt": "howling wind during a storm at sea, field recording",
+      "source_type": "ambient",
+      "object_en": "stormy sky and wind",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 крик → 비명",
+    "이름 투쟁 → 몸부림"
+  ]
+}

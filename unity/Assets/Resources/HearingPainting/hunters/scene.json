@@ -76,5 +76,6 @@
       "description": "골짜기를 지나는 차가운 겨울바람",
       "prompt": "cold winter wind blowing across a snowy valley, soft and steady, ambient field recording"
     }
-  ]
+  ],
+  "effect": "snow"
 }

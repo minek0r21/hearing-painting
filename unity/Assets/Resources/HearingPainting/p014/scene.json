@@ -1,0 +1,132 @@
+{
+  "title": "발레 수업",
+  "artist": "에드가 드가",
+  "year": "1874",
+  "effect": "none",
+  "caption": "VLM 제목 추정: 발레 수업",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.976,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 0.667,
+      "required": "2/3",
+      "invented": 0.0,
+      "invented_n": "0/3",
+      "missed": [
+        "무용수들의 나지막한 대화 소리"
+      ],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 100,
+  "arcore": {
+    "score": 100,
+    "picked": "q95.jpg",
+    "candidates": {
+      "q95.jpg": 100,
+      "q100.jpg": 100
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      920,
+      1024
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.259
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.506
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.489
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "ballet_class_footsteps",
+      "label": "토슈즈 소리",
+      "type": "people",
+      "u": 0.5,
+      "v": 0.8,
+      "depth": 0.1,
+      "file": "ballet_class_footsteps",
+      "volume": 0.8,
+      "description": "발레 댄서들이 나무 바닥을 밟으며 발을 움직이는 소리가 들린다.",
+      "prompt": "soft rhythmic tapping sounds of ballet dancers' pointe shoes on wooden floor, field recording",
+      "source_type": "point",
+      "object_en": "ballet dancers' feet on wooden floor",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.6,
+      "quiet": false
+    },
+    {
+      "id": "teacher_voice",
+      "label": "선생님 목소리",
+      "type": "people",
+      "u": 0.75,
+      "v": 0.45,
+      "depth": 0.68,
+      "file": "teacher_voice",
+      "volume": 0.8,
+      "description": "선생님이 학생들에게 지시하며 말하는 목소리가 들린다.",
+      "prompt": "gentle authoritative voice of an elderly man instructing a group of young girls, field recording",
+      "source_type": "point",
+      "object_en": "elderly male teacher speaking",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "girl_breathing",
+      "label": "소녀 숨소리",
+      "type": "people",
+      "u": 0.3,
+      "v": 0.3,
+      "depth": 0.9,
+      "file": "girl_breathing",
+      "volume": 0.8,
+      "description": "앞에 서 있는 소녀가 숨을 내쉬는 소리가 들린다.",
+      "prompt": "soft exhale sound from a young girl's mouth, field recording",
+      "source_type": "point",
+      "object_en": "young ballerina girl's mouth",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 발레 신발 소리 → 토슈즈 소리"
+  ]
+}

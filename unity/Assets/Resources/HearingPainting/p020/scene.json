@@ -1,0 +1,132 @@
+{
+  "title": "튈르리 공원의 음악회",
+  "artist": "에두아르 마네",
+  "year": "1862",
+  "effect": "none",
+  "caption": "VLM 제목 추정: Concert in the Tuileries",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.966,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "2/2",
+      "invented": 0.0,
+      "invented_n": "0/3",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 100,
+  "arcore": {
+    "score": 100,
+    "picked": "q95.jpg",
+    "candidates": {
+      "original.jpg": 95,
+      "q95.jpg": 100,
+      "q100.jpg": 100
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      648
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.264
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.516
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.684
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "crowd_talking",
+      "label": "웅성거림",
+      "type": "people",
+      "u": 0.5,
+      "v": 0.5,
+      "depth": 0.9,
+      "file": "crowd_talking",
+      "volume": 0.8,
+      "description": "나무 그늘 아래 모여 있는 많은 사람들이 서로 대화하고 떠드는 소리가 난다.",
+      "prompt": "crowd of people talking and chatting in a park, field recording",
+      "source_type": "point",
+      "object_en": "standing and sitting people in the crowd",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "footsteps",
+      "label": "발소리",
+      "type": "people",
+      "u": 0.5,
+      "v": 0.8,
+      "depth": 0.464,
+      "file": "footsteps",
+      "volume": 0.8,
+      "description": "공원 바닥을 걷는 사람들의 발걸음 소리가 들린다.",
+      "prompt": "people walking on dirt ground, footsteps, field recording",
+      "source_type": "point",
+      "object_en": "people walking on the ground",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.3,
+      "quiet": false
+    },
+    {
+      "id": "children_playing",
+      "label": "아이들 노는 소리",
+      "type": "people",
+      "u": 0.5,
+      "v": 0.85,
+      "depth": 0.1,
+      "file": "children_playing",
+      "volume": 0.8,
+      "description": "앞쪽에서 두 아이가 놀고 있는 소리가 들린다.",
+      "prompt": "two small children playing and laughing, field recording",
+      "source_type": "point",
+      "object_en": "two small children in the foreground",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.1,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 사람들의 목소리 → 웅성거림",
+    "이름 아이들의 소리 → 아이들 노는 소리"
+  ]
+}

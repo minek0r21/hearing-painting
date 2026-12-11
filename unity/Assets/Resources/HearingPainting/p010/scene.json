@@ -1,0 +1,184 @@
+{
+  "title": "아이들의 놀이",
+  "artist": "피터르 브뤼헐",
+  "year": "1560",
+  "effect": "none",
+  "caption": "VLM 제목 추정: 아이들의 놀이",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.996,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "2/2",
+      "invented": 0.0,
+      "invented_n": "0/5",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 100,
+  "arcore": {
+    "score": 100,
+    "picked": "q95.jpg",
+    "candidates": {
+      "q95.jpg": 100,
+      "q100.jpg": 100
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      1024,
+      744
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.259
+      },
+      {
+        "index": 1,
+        "area": 0.249,
+        "visible": 0.504
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.508
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "children_playing",
+      "label": "아이들 노는 소리",
+      "type": "people",
+      "u": 0.5,
+      "v": 0.6,
+      "depth": 0.541,
+      "file": "children_playing",
+      "volume": 0.8,
+      "description": "거리에서 뛰어노는 아이들의 웃음소리와 뛰어다니는 발소리가 들립니다.",
+      "prompt": "children laughing and running around in a street, field recording",
+      "source_type": "point",
+      "object_en": "children playing in the street",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "adults_talking",
+      "label": "어른들 대화",
+      "type": "people",
+      "u": 0.45,
+      "v": 0.7,
+      "depth": 0.425,
+      "file": "adults_talking",
+      "volume": 0.8,
+      "description": "마당에 모여서 이야기를 나누는 성인들이 떠드는 소리가 들립니다.",
+      "prompt": "adults talking and chatting in a courtyard, field recording",
+      "source_type": "point",
+      "object_en": "adults talking in the courtyard",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "water_running",
+      "label": "개울물",
+      "type": "nature",
+      "u": 0.15,
+      "v": 0.2,
+      "depth": 0.9,
+      "file": "water_running",
+      "volume": 0.8,
+      "description": "왼쪽 배경에 흐르는 강물의 물소리가 들립니다.",
+      "prompt": "flowing river water sound, field recording",
+      "source_type": "point",
+      "object_en": "river flowing",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "hoop_rolling",
+      "label": "굴렁쇠 소리",
+      "type": "people",
+      "u": 0.61,
+      "v": 0.92,
+      "depth": 0.1,
+      "file": "hoop_rolling",
+      "volume": 0.8,
+      "description": "아이들이 나무 굴렁쇠를 굴리는 소리",
+      "prompt": "wooden hoops rolling and clacking on hard ground, children running behind, field recording",
+      "source_type": "point",
+      "object_en": "children rolling large wooden hoops",
+      "by": "manual",
+      "seed": 1234,
+      "lufs": -28.7,
+      "quiet": false
+    },
+    {
+      "id": "people_fighting",
+      "label": "싸움 소리",
+      "type": "people",
+      "u": 0.9,
+      "v": 0.6,
+      "depth": 0.483,
+      "file": "people_fighting",
+      "volume": 0.8,
+      "description": "오른쪽에서 서로를 때리는 사람들의 소리와 몸부림치는 소리가 들립니다.",
+      "prompt": "people fighting and hitting each other, field recording",
+      "source_type": "point",
+      "object_en": "people fighting",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "이름 아이들의 놀이 → 아이들 노는 소리",
+    "이름 성인의 대화 → 어른들 대화",
+    "이름 물소리 → 개울물",
+    "교체 북소리(drum_beating) → 굴렁쇠 소리(hoop_rolling)"
+  ],
+  "quality_before_fix": {
+    "gemini": {
+      "required_found": 0.5,
+      "required": "1/2",
+      "invented": 0.2,
+      "invented_n": "1/5",
+      "missed": [
+        "나무 굴렁쇠 굴러가는 소리"
+      ],
+      "invented_items": [
+        "북소리 (not_visible)"
+      ],
+      "judge": "gemini-4-neon"
+    }
+  }
+}

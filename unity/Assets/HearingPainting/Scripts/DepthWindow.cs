@@ -37,6 +37,58 @@ public class DepthWindow : MonoBehaviour
     bool layersShown;
 
     public int LayerCount => layers != null ? layers.Length : 0;
+    public Transform PopLayer(int i) => layers[i];     // 테스트: 꺼낸 층이 보는 위치에서 맞물리는지 확인
+
+    // ---------- 창문 구멍 (12/04): 그림 뒤 공간은 그림 테두리 안에서만 보임 ----------
+    // 실기기: 두 그림을 나란히 비스듬히 보면 창문 뒤쪽이 테두리 밖, 옆 그림 위로 삐져나와 창문끼리 겹침
+    // → 테두리 사각형(ApertureMask)이 스텐실 값을 남기고, 창문은 그 값이 있는 자리에만 그려짐 (진짜 창문처럼 가장자리가 가려짐)
+    static int nextStencilRef = 1;
+    public int StencilRef { get; private set; }
+    public Material WindowMaterial { get; private set; }     // 테스트용 (스텐실 비교 확인)
+    public Transform ApertureMask { get; private set; }
+
+    static Shader FindShader(string name, string resource)
+    {
+        Shader sh = Shader.Find(name);
+        return sh != null ? sh : Resources.Load<Shader>(resource);
+    }
+
+    // 성공하면 창문 재질을 스텐실 재질로 바꿈. 셰이더를 못 찾으면 예전처럼 잘리지 않는 창문
+    void SetupAperture(Material material)
+    {
+        Shader windowShader = FindShader("HearingPainting/WindowStencil", "HP_WindowStencil");
+        Shader maskShader = FindShader("HearingPainting/StencilMask", "HP_StencilMask");
+        if (windowShader == null || maskShader == null || !windowShader.isSupported || !maskShader.isSupported)
+        {
+            Debug.LogWarning("창문 구멍 셰이더를 쓸 수 없어 창문을 자르지 않음");
+            return;
+        }
+        StencilRef = nextStencilRef;
+        nextStencilRef = nextStencilRef % 255 + 1;
+
+        Material w = new Material(windowShader) { name = "DepthWindow_Stencil" };
+        owned.Add(w);
+        Texture tex = material.HasProperty("_BaseMap") ? material.GetTexture("_BaseMap") : material.mainTexture;
+        w.SetTexture("_BaseMap", tex);
+        if (material.HasProperty("_BaseMap"))
+        {
+            w.SetTextureScale("_BaseMap", material.GetTextureScale("_BaseMap"));
+            w.SetTextureOffset("_BaseMap", material.GetTextureOffset("_BaseMap"));
+        }
+        if (material.HasProperty("_BaseColor"))
+            w.SetColor("_BaseColor", material.GetColor("_BaseColor"));
+        w.SetInt("_StencilRef", StencilRef);
+        w.SetInt("_StencilComp", (int)UnityEngine.Rendering.CompareFunction.Equal);
+        WindowMaterial = w;
+        meshRenderer.sharedMaterial = w;
+
+        Material m = new Material(maskShader) { name = "ApertureMask" };
+        owned.Add(m);
+        m.SetInt("_StencilRef", StencilRef);
+        var qv = new List<Vector3> { new Vector3(-0.5f, 0f, -0.5f), new Vector3(0.5f, 0f, -0.5f), new Vector3(-0.5f, 0f, 0.5f), new Vector3(0.5f, 0f, 0.5f) };
+        var qu = new List<Vector2> { Vector2.zero, Vector2.right, Vector2.up, Vector2.one };
+        ApertureMask = MakeCard("ApertureMask", m, qv, qu, new List<int> { 0, 1, 2, 1, 3, 2 }, Color.white);
+    }
 
     // ---------- V1 AI 스캔 등장: 스캔선이 훑고 지나간 자리에 깊이 격자(가까움 주황 → 멂 파랑)가 나타났다 사라짐 ----------
     Mesh wireMesh;
@@ -153,7 +205,7 @@ public class DepthWindow : MonoBehaviour
 
     // bakedFolder: 파이프라인이 미리 만든 층(layer0..N-1.png + layers.bytes)이 있는 Resources 폴더. null이거나 없으면 예전 방식
     public void Init(Material material, DepthMap depthMap, int layerCount, Material popLayerTemplate, Material lineMaterial = null, int wireEvery = 4,
-                     string bakedFolder = null)
+                     string bakedFolder = null, bool aperture = true)
     {
         this.bakedFolder = bakedFolder;
         pendingLineMaterial = lineMaterial;
@@ -163,6 +215,8 @@ public class DepthWindow : MonoBehaviour
         meshRenderer.sharedMaterial = material;
         meshRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         meshRenderer.receiveShadows = false;
+        if (aperture)
+            SetupAperture(material);
 
         nx = Columns;
         ny = Mathf.Max(2, Mathf.RoundToInt(Columns * depthMap.Height / (float)depthMap.Width));
@@ -665,6 +719,8 @@ public class DepthWindow : MonoBehaviour
     void ShowLayers(bool show)
     {
         layersShown = show;
+        if (WindowMaterial != null)     // 꺼낸 동안 경사면(틈 메움)은 테두리 밖까지 펼쳐지므로 자르지 않음
+            WindowMaterial.SetInt("_StencilComp", (int)(show ? UnityEngine.Rendering.CompareFunction.Always : UnityEngine.Rendering.CompareFunction.Equal));
         meshRenderer.enabled = !(show && baked);        // 미리 만든 층: 가장 먼 층이 불투명 배경판이라 경사면이 필요 없음
         if (show && !baked)
         {
@@ -689,6 +745,8 @@ public class DepthWindow : MonoBehaviour
                          float pull = 0f, float popScale = 1f, float popDepth = 0f, bool popPerspective = false)
     {
         lastW = w; lastH = h; lastVSign = vSign; lastDSign = dSign;
+        if (ApertureMask != null)
+            ApertureMask.localScale = new Vector3(w, 1f, h);
         bool wantLayers = pull > 0.001f;
         if (wantLayers != layersShown)
             ShowLayers(wantLayers);

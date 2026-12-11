@@ -1,0 +1,127 @@
+{
+  "title": "수련 연못 위의 다리",
+  "artist": "클로드 모네",
+  "year": "1899",
+  "effect": "none",
+  "caption": "VLM 제목 추정: 수련 연못 위의 다리",
+  "depth_model": "DA3 Mono-L",
+  "depth_agreement": 0.987,
+  "audio_model": "sa3m",
+  "quality": {
+    "gemini": {
+      "required_found": 1.0,
+      "required": "2/2",
+      "invented": 0.0,
+      "invented_n": "0/2",
+      "missed": [],
+      "invented_items": [],
+      "judge": "gemini-4-neon"
+    }
+  },
+  "dropped": [],
+  "name_warnings": [],
+  "arcore_score": 90,
+  "arcore": {
+    "score": 90,
+    "picked": "q100.jpg",
+    "candidates": {
+      "q95.jpg": 80,
+      "q100.jpg": 90
+    },
+    "tool": true
+  },
+  "layers": {
+    "count": 4,
+    "size": [
+      816,
+      1024
+    ],
+    "files": [
+      "layer0",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "map": "layers",
+    "layers": [
+      {
+        "index": 0,
+        "area": 0.25,
+        "visible": 0.252
+      },
+      {
+        "index": 1,
+        "area": 0.25,
+        "visible": 0.379
+      },
+      {
+        "index": 2,
+        "area": 0.25,
+        "visible": 0.466
+      },
+      {
+        "index": 3,
+        "area": 0.25,
+        "visible": 1.0
+      }
+    ],
+    "hole_dilate": 0.04,
+    "margin": 0.18
+  },
+  "sources": [
+    {
+      "id": "water_lily_reflections",
+      "label": "물결 소리",
+      "type": "nature",
+      "u": 0.5,
+      "v": 0.75,
+      "depth": 0.5,
+      "file": "water_lily_reflections",
+      "volume": 0.8,
+      "description": "연못 표면에서 물결이 부드럽게 퍼지는 소리",
+      "prompt": "gentle rippling water sound with floating lily pads, field recording",
+      "source_type": "point",
+      "object_en": "water lilies on pond surface",
+      "by": "qwen35_9b_nf4",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    },
+    {
+      "id": "leaves_rustle",
+      "label": "나뭇잎 바람 소리",
+      "type": "nature",
+      "u": 0.5,
+      "v": 0.15,
+      "depth": 1.0,
+      "file": "leaves_rustle",
+      "volume": 0.8,
+      "description": "바람에 버드나무 잎이 스치는 소리",
+      "prompt": "gentle breeze rustling through willow leaves and garden foliage, field recording",
+      "source_type": "ambient",
+      "object_en": "weeping willows and dense garden foliage",
+      "by": "manual",
+      "seed": 1234,
+      "lufs": -28.0,
+      "quiet": false
+    }
+  ],
+  "manual_fixes": [
+    "교체 다리 바람 소리(bridge_rustle) → 나뭇잎 바람 소리(leaves_rustle)"
+  ],
+  "quality_before_fix": {
+    "gemini": {
+      "required_found": 0.5,
+      "required": "1/2",
+      "invented": 0.5,
+      "invented_n": "1/2",
+      "missed": [
+        "바람에 나뭇잎 스치는 소리"
+      ],
+      "invented_items": [
+        "다리 바람 소리 (silent)"
+      ],
+      "judge": "gemini-4-neon"
+    }
+  }
+}
