@@ -3,7 +3,11 @@
 그림 속 물체가 있는 자리에서 그 물체의 소리가 들리는 AR 그림 감상 앱입니다.
 폰으로 명화를 비추면 AI가 정한 소리원이 그림 속 위치와 깊이에 맞춰 3D 공간 음향으로 재생되고, 어디서 무슨 소리가 나는지 화면에 보입니다.
 
-![앱 화면: 카유보트 「파리의 거리, 비 오는 날」 위의 소리원](docs/images/app_sources.jpg)
+![Galaxy S23 앱 화면 4장: 그림 스캔, 소리 하나만 듣기, 그림 두 장, 그림 속 공간 꺼내기](docs/images/app_final.jpg)
+
+*Galaxy S23 화면. 왼쪽부터 그림을 인식해 스캔, 소리 하나만 듣기, 그림 두 장을 함께 비추기, 그림 속 공간 꺼내기*
+
+지금 버전에는 **명화 23장, 소리원 82개**가 들어 있습니다.
 
 - **AI 파이프라인 (PC)**: 그림과 제목·작가·연도를 넣으면 로컬 AI가 소리원(이름, 유형, 위치)을 정하고, 깊이를 추정하고, 소리를 만들어 하나의 "소리 묶음"으로 묶습니다.
 - **Unity 등록 (에디터)**: 소리 묶음을 앱에 자동으로 등록합니다 (인식용 이미지, 재질, 프리팹, 카탈로그).
@@ -38,7 +42,7 @@ hearing-painting/
 │     ├─ HearingPainting/      장면, 프리팹, 인식용 이미지(ReferenceImages), 글꼴
 │     │  ├─ Scripts/   앱 코드 (어셈블리 HearingPainting)
 │     │  ├─ Editor/    "새 그림 만들기" 창, 등록 도구, 명령줄 APK 빌드(AppBuilder)·UnityPackage 내보내기(PackageExporter)
-│     │  └─ Tests/     PlayMode 테스트 19개 (앱 장면을 띄워 확인)
+│     │  └─ Tests/     PlayMode 테스트 20개 (앱 장면을 띄워 확인)
 │     └─ Resources/HearingPainting/   그림별 소리 묶음 (scene.json, depth.bytes, sounds, layers)
 ├─ pipeline/     AI 파이프라인 (Python)
 │  ├─ pipeline.py       그림 1장 → 소리 묶음 (명령 하나)
@@ -73,7 +77,12 @@ hearing-painting/
 
 ## 앱 실행하기
 
-AI 파이프라인 없이도 됩니다. 명화 23장의 소리 묶음이 이미 들어 있습니다. 모두 ARCore 인식 점수(arcoreimg, 권장 75 이상) 75점 이상인 그림입니다. "사람이 고침"은 AI 결과에서 어색한 이름이나, Gemini 답지 기준으로 지어내거나 놓친 소리원을 사람이 바꾼 개수입니다(기록: 각 `scene.json`의 `manual_fixes`, 고친 내용: `pipeline/fixes_appset.json`).
+AI 파이프라인 없이도 됩니다. 명화 23장의 소리 묶음이 이미 들어 있습니다. 모두 ARCore 인식 점수(arcoreimg, 권장 75 이상) 75점 이상인 그림입니다.
+
+<details>
+<summary><b>들어 있는 그림 23장 보기</b></summary>
+
+"사람이 고침"은 AI 결과에서 어색한 이름이나, Gemini 답지 기준으로 지어내거나 놓친 소리원을 사람이 바꾼 개수입니다. 고친 내용은 `pipeline/fixes_appset.json`과 각 `scene.json`의 `manual_fixes`에 있습니다(먼저 만든 p002, p004는 기록이 없습니다).
 
 | # | 그림 | 소리원 | 날씨 | 인식 점수 | 답지 기준 필수 (고치기 전 → 후) | 사람이 고침 | 소리 묶음 |
 |---|---|---|---|---|---|---|---|
@@ -101,6 +110,8 @@ AI 파이프라인 없이도 됩니다. 명화 23장의 소리 묶음이 이미 
 | 22 | 요하네스 페르메이르 「우유 따르는 여인」(1658) | 1 |  | 75 | 1/1 |  | `p022/` |
 | 23 | 빈센트 반 고흐 「별이 빛나는 밤」(1889) | 3 |  | 85 | 1/2 → 2/2 | 이름 2, 소리원 1 | `p023/` |
 
+</details>
+
 1. **Unity 설치**: Unity Hub → Installs → Install Editor → `6000.3.9f1` (Archive에서 찾기). 모듈에서 **Android Build Support**(OpenJDK, Android SDK & NDK 포함)를 켭니다.
 2. **프로젝트 열기**: Unity Hub → Add → `unity/` 폴더. 처음 열 때 패키지를 받느라 몇 분 걸립니다.
 3. **장면 열기**: Project 창에서 `Assets/HearingPainting/HearingPainting.unity`를 더블클릭합니다.
@@ -108,14 +119,14 @@ AI 파이프라인 없이도 됩니다. 명화 23장의 소리 묶음이 이미 
 5. **폰에서 실행**: 폰을 USB로 연결하고 USB 디버깅을 허용합니다. **File → Build Profiles → Android → Switch Platform** 후 **Build And Run**. ARCore 설정과 빌드 장면은 이미 맞춰져 있습니다.
 6. **그림 비추기**: `paintings/display.html`을 Chrome으로 열어 모니터에 그림을 띄우고(F 전체 화면, ← → 넘기기, T 두 장 나란히, B 직전 그림과 바꾸기) 폰으로 비춥니다. 띄우는 이미지는 앱이 인식하는 `unity/Assets/HearingPainting/ReferenceImages/`의 jpg입니다. 인쇄해도 됩니다.
 
-**명령줄 빌드와 UnityPackage** (Unity를 끈 상태에서, `unity/` 기준):
+**명령줄 빌드와 UnityPackage** (Unity를 끄고, 저장소 맨 위 폴더에서):
 
 ```bat
 "C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe" -batchmode -nographics -quit -projectPath unity -executeMethod AppBuilder.BuildApk -logFile build.log
 "C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe" -batchmode -nographics -quit -projectPath unity -executeMethod PackageExporter.Export -logFile export.log
 ```
 
-결과는 `unity/Builds/HearingPainting.apk`(약 250MB)와 `unity/Builds/HearingPainting.unitypackage`(약 230MB)입니다. UnityPackage에는 앱, 소리 묶음 23개, XR·URP·TextMesh Pro 설정과 프로젝트 설정이 들어 있습니다. AR Foundation 같은 패키지는 들어가지 않으므로, 빈 6000.3.9f1 프로젝트에 `unity/Packages/manifest.json`을 먼저 복사한 뒤 **Assets → Import Package → Custom Package**로 가져옵니다. 이렇게 가져온 빈 프로젝트에서 PlayMode 테스트 19개 중 18개가 통과하는 것을 확인했습니다(나머지 1개는 화면 캡처라 `-nographics`에서는 건너뜀).
+결과는 `unity/Builds/HearingPainting.apk`(약 265MB)와 `unity/Builds/HearingPainting.unitypackage`(약 244MB)입니다. UnityPackage에는 앱, 소리 묶음 23개, XR·URP·TextMesh Pro 설정과 프로젝트 설정이 들어 있습니다. AR Foundation 같은 패키지는 들어가지 않으므로, 빈 6000.3.9f1 프로젝트에 `unity/Packages/manifest.json`을 먼저 복사한 뒤 **Assets → Import Package → Custom Package**로 가져옵니다. 이렇게 가져온 빈 프로젝트에서 PlayMode 테스트 20개가 모두 통과하는 것을 확인했습니다.
 
 ## AI 파이프라인 설치
 
@@ -163,8 +174,10 @@ copy .env.example .env
 ```bat
 cd pipeline
 .venv\Scripts\activate
-python pipeline.py 그림.jpg --key p010 --title "물랭 드 라 갈레트의 무도회" --artist "르누아르" --year 1876 --to-unity
+python pipeline.py 그림.jpg --key p024 --title "그림 제목" --artist "작가" --year 1876 --to-unity
 ```
+
+`--key`에는 아직 안 쓴 이름을 넣으세요. 이미 있는 이름(`p002`~`p023` 등)을 넣으면 그 그림을 덮어씁니다.
 
 그다음 Unity 메뉴 **Hearing Painting → 새 그림 등록 (Resources 훑기)**를 누르면 앱에 등록됩니다.
 
@@ -227,11 +240,13 @@ python eval_baseline.py qwen35_9b_nf4 --prompt v3t --score-only
 
 ## 앱 테스트와 AR 측정
 
-**PlayMode 테스트** (폰 없이, 에디터에서): Unity 메뉴 **Window → General → Test Runner → PlayMode → Run All**. 테스트 19개가 앱 장면을 띄워 그림마다 소리 세계가 생기는지, 날씨 효과, 숨기기, 사라짐·다시 나타남, 꺼내기, 리셋, 층·창문이 정면에서 맞물리는지, 화면 UI(첫 실행 안내, 버튼 줄, 확인 창, 도움 손가락, 글자·누르는 곳 크기)를 확인합니다. 화면 캡처 테스트는 그래픽이 있을 때만 돌고(`-nographics` 없이) 장면별 화면을 `unity/Builds/ui_snapshots`에 저장합니다. 명령줄로는 (Unity를 끈 상태에서)
+**PlayMode 테스트** (폰 없이, 에디터에서): Unity 메뉴 **Window → General → Test Runner → PlayMode → Run All**. 테스트 20개가 앱 장면을 띄워 그림마다 소리 세계가 생기는지, 날씨 효과, 숨기기, 사라짐·다시 나타남, 꺼내기, 리셋, 층·창문이 정면에서 맞물리는지, 화면 UI(첫 실행 안내, 버튼 줄, 확인 창, 도움 손가락, 글자·누르는 곳 크기)를 확인합니다. 화면 캡처 테스트는 장면별 화면을 `unity/Builds/ui_snapshots`에 저장합니다. 명령줄로는 (Unity를 끄고, 저장소 맨 위 폴더에서)
 
 ```bat
-"C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe" -batchmode -nographics -projectPath unity -runTests -testPlatform PlayMode -testResults results.xml
+"C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe" -batchmode -projectPath unity -runTests -testPlatform PlayMode -testResults results.xml
 ```
+
+테스트에는 `-nographics`를 붙이지 마세요. 빈 프로젝트에서 선을 그리다 Unity가 멈춘 적이 있습니다.
 
 **AR 목표 수치 (실기기)**: 앱에서 세 손가락으로 탭하면 측정 기록이 CSV로 저장됩니다. PC에서 `python ar_measure.py pull` → `python ar_measure.py`를 돌리면 목표(정지 떨림 5mm 이하, 튐 분당 0회, 등장 2초 이내, 두 그림 동시 추적 80% 이상, 교체 2초 이내, 꺼냈을 때 30fps 이상)와 비교한 표가 나옵니다. 시험 6가지의 순서는 [docs/AR_측정_절차.md](docs/AR_측정_절차.md)에 있습니다.
 
@@ -293,7 +308,7 @@ python eval_baseline.py qwen35_9b_nf4 --prompt v3t --score-only
 ## 알려진 한계
 
 - **추적 떨림**: 안정화 코드는 넣었지만 실기기 수치는 아직 재지 않았습니다. 재는 법은 [docs/AR_측정_절차.md](docs/AR_측정_절차.md)에 있습니다.
-- **그림 꺼내기**: 층 채우기·원근 맞춤은 에디터와 PC 투영 시뮬레이션으로만 확인했습니다. 가장 먼 층은 80% 넘게 가려져 있어 옆으로 크게 움직이면 뭉개진 곳이 보입니다.
+- **그림 꺼내기**: Galaxy S23에서 동작합니다. 다만 층이 정면에서 정확히 맞물리는지는 에디터 테스트와 PC 투영 시뮬레이션으로만 확인했습니다. 가장 먼 층은 80% 넘게 가려져 있어 옆으로 크게 움직이면 뭉개진 곳이 보입니다.
 - **소리 설계**: 우키요에처럼 학습 자료가 적은 화풍에서 잘못 읽는 경우가 있습니다(예: 날리는 종이를 연으로). 소리 이름이 어색하게 나오기도 해(예: "잔소리", 러시아어 "крик") 사람이 고쳤습니다. 같은 모델은 같은 그림에 늘 같은 답을 내서 다시 돌려도 바뀌지 않으므로, 답지 기준으로 지어내거나 놓친 소리원도 `fix_sources.py`로 사람이 바꿨습니다(위 표 "사람이 고침").
 - **필수 소리 70.7%**는 목표 70%의 경계선입니다(±5%p).
 - Windows에서만 확인했습니다 (Unity 창의 Python 경로가 `.venv/Scripts/python.exe` 기준).
